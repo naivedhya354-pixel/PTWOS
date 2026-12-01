@@ -1,0 +1,27 @@
+{
+  "id": "/PTWOS/",
+  "name": "PanchTatva Wellness & Organic Solutions",
+  "short_name": "PanchTatva",
+  "description": "PanchTatva Wellness & Organic Solutions — organic products, doctor consultation, diet guidance and wellness kits. Nature's Wisdom, Your Wellness.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04150B",
+  "theme_color": "#04150B",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["health", "shopping", "lifestyle"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "screenshots/home.png", "sizes": "720x1560", "type": "image/png", "form_factor": "narrow", "label": "Home"},
+    {"src": "screenshots/organic.png", "sizes": "720x1560", "type": "image/png", "form_factor": "narrow", "label": "Organic products"},
+    {"src": "screenshots/wellness.png", "sizes": "720x1560", "type": "image/png", "form_factor": "narrow", "label": "Disease & wellness"},
+    {"src": "screenshots/cart.png", "sizes": "720x1560", "type": "image/png", "form_factor": "narrow", "label": "Cart"}
+  ]
+}
