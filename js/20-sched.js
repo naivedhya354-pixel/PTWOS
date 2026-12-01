@@ -1,0 +1,25 @@
+/* ---- Doctor timing: working days, from/to time, slot length, leave dates (owner + branch head/doctor) ---- */
+const DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const tmM=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:NaN},tmS=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const schGet=(bid,did)=>((S.sched||{})[bid]||{})[did]||null;
+function schFields(s){s=s||{};const days=Array.isArray(s.days)?s.days:[0,1,2,3,4,5,6];
+return `<div class="mut" style="margin-top:8px"><b>🕒 Doctor timing</b> (khali chhodne par purane fixed slots chalenge)</div><div class="grid2"><label>Se (time)<input name="tmf" type="time" value="${esc(s.from||'10:00')}"></label><label>Tak (time)<input name="tmt" type="time" value="${esc(s.to||'18:00')}"></label></div><label>Har patient ke liye time (minute)<select name="tmd">${[10,15,20,30,45,60,90,120].map(m=>`<option value="${m}" ${(+s.dur||60)==m?'selected':''}>${m} min</option>`).join('')}</select></label><div class="mut">Din jab doctor milega:</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0">${DAYN.map((n,i)=>`<label style="display:flex;gap:4px;align-items:center;margin:0"><input type="checkbox" name="dy${i}" style="width:auto" ${days.includes(i)?'checked':''}>${n}</label>`).join('')}</div><label>Chhutti ki tareekhein (optional, comma se alag: 2026-12-25, 2026-12-31)<input name="tmo" value="${esc((s.off||[]).join(', '))}"></label>`}
+function schRead(f){if(!f.tmf)return null;const a=tmM(f.tmf.value),b=tmM(f.tmt.value),dur=+f.tmd.value||60,days=[0,1,2,3,4,5,6].filter(i=>f['dy'+i]&&f['dy'+i].checked),off=f.tmo.value.split(/[,\s]+/).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));
+if(isNaN(a)||isNaN(b)||b<=a)return{err:'Doctor timing: "Tak" time "Se" time ke baad ka hona chahiye'};if(b-a<dur)return{err:'Time range slot se chhoti hai'};if(!days.length)return{err:'Kam se kam ek din chunein'};return{from:f.tmf.value,to:f.tmt.value,dur,days,off}}
+function schSet(bid,did,sc){S.sched=S.sched||{};(S.sched[bid]=S.sched[bid]||{})[did]=sc;if(!FB){save();return}db.collection('sched').doc(bid).set({d:{[did]:sc}},{merge:true}).catch(e=>toast('timing: '+e.code))}
+/* slots for a date: {err} or {list:[{s,e}],dur} ; no timing set -> old fixed list */
+function schSlots(bid,did,date){const sc=schGet(bid,did),wd=new Date(date+'T00:00').getDay();
+if(!sc)return{list:SLOTS.map(s=>({s,e:tmS(tmM(s)+60)})),dur:60};
+if(!(sc.days||[]).includes(wd))return{err:'Doctor is din (' +DAYN[wd]+') available nahi hain'};if((sc.off||[]).includes(date))return{err:'Doctor is tareekh ko chhutti par hain'};
+const a=tmM(sc.from),b=tmM(sc.to),d=+sc.dur||60,list=[];for(let t=a;t+d<=b;t+=d)list.push({s:tmS(t),e:tmS(t+d)});return{list,dur:d}}
+function schOk(bid,did,date,slot){const r=schSlots(bid,did,date);if(r.err)return r.err;if(!r.list.some(x=>x.s==slot))return'Ye time slot is doctor ke liye available nahi hai';return''}
+function sl(f){const oa=document.getElementById('oa'),bb=S.branches.find(x=>x.id==f.l.value),dd=brDocs(bb).find(x=>x.id==f.dc.value);if(oa)oa.innerHTML=bb?[bb.addr?'📍 '+esc(bb.addr):'',docInfo(dd)].filter(Boolean).join('<br>'):'';
+const el=document.getElementById('slots'),keep=el.value;if(!dd||!bb){el.innerHTML='';return}const r=schSlots(bb.id,dd.id,f.d.value);if(r.err){el.innerHTML=`<option value="" disabled selected>${esc(r.err)}</option>`;return}
+const T=S.appts.filter(a=>a.date==f.d.value&&a.branch==bb.id&&a.doctor==dd.en&&apS(a)!='Rejected').map(a=>tmM(a.slot));
+el.innerHTML=r.list.map(x=>{const bk=T.some(t=>Math.abs(t-tmM(x.s))<r.dur);return `<option value="${x.s}" ${bk?'disabled':''}>${x.s} – ${x.e}${bk?' (booked)':''}</option>`}).join('');if(keep&&[...el.options].some(o=>o.value==keep&&!o.disabled))el.value=keep}
+/* Doctor timing tab (owner: any branch, branch head/doctor: own branch) */
+const SCH={b:''};
+function schSave(f,bid,did){const sc=schRead(f);if(!sc||sc.err)return toast(sc?sc.err:'Timing bharein');schSet(bid,did,sc);toast('Timing saved ✓');draw()}
+function schTab(){const sup=S.staffUser.role=='super',L=sup?S.branches:S.branches.filter(b=>b.id==S.staffUser.branch);if(!L.length)return '<div class="card mut">Branch nahi mili</div>';if(!L.some(b=>b.id==SCH.b))SCH.b=L[0].id;const b=L.find(x=>x.id==SCH.b);
+return `<div class="card"><b>🕒 Doctor timing</b><div class="mut">Har doctor ka din, se-tak time aur har patient ka time (slot) yahan set karein. Customer ko sirf yehi slots dikhenge.</div>${sup?`<label>Branch<select onchange="SCH.b=this.value;draw()">${L.map(x=>`<option value="${x.id}" ${x.id==b.id?'selected':''}>${esc(x.en)}</option>`).join('')}</select></label>`:`<div class="mut">${esc(b.en)}</div>`}</div>`+(brDocs(b).map(d=>`<form class="card" onsubmit="event.preventDefault();schSave(this,'${b.id}','${d.id}')"><b>${esc(d.en)}</b> <span class="mut">${esc(d.sub||'')}</span>${schFields(schGet(b.id,d.id))}<button class="btn sm">Save timing</button></form>`).join('')||'<div class="card mut">Is branch me koi doctor nahi hai.</div>')}
+Object.assign(OPT,{schTab});
