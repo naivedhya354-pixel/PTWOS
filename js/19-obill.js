@@ -6,7 +6,7 @@ if(!L.length)return null;const D=Math.min(+o.disc||0,L.reduce((a,l)=>a+l.price*l
 if(ship>0)lines.push({pid:'ship',n:'Delivery charges',s:'',fac:0,hsn:'',q:1,price:ship,gst:0,taxable:ship,cgst:0,sgst:0,amt:ship,cost:0});
 const tot=C.tot+ship,n=new Date(),dg=String(o.phone||o.mobile||'').replace(/\D/g,'').slice(-10),up=/^Cash/i.test(o.pay||'')?{cash:tot,upi:0,card:0}:{cash:0,upi:/Card/i.test(o.pay||'')&&!/UPI/i.test(o.pay||'')?0:tot,card:0};
 return{id:posNext(br.id),branch:br.id,ts:Date.now(),date:stD(),time:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),cn:o.name||'',cm:dg,pay:up,change:0,reg,incl:(S.gstMode||'incl')!='excl',lines,sub:pr2(C.sub+ship),disc:C.disc,taxable:pr2(C.taxable+ship),cgst:C.cgst,sgst:C.sgst,round:C.round,tot,st:'ok',by:S.staffUser.id,src:'online',oid:o.id,opay:o.pay||'',payid:o.payid||'',
-hdr:{name:br.bname||'PanchTatva Wellness & Organic Solutions',br:br.en||'',addr:br.addr||'',phone:br.bphone||'',gstin:String(br.gstin||'').trim()},note:'Online order #'+o.id+(o.payid?' · Pay ID '+o.payid:'')+(S.invNote?' · '+S.invNote:'')}}
+hdr:{name:br.bname||'Veda Panchtatva Wellness & Organic Solutions',br:br.en||'',addr:br.addr||'',phone:br.bphone||'',gstin:String(br.gstin||'').trim()},note:'Online order #'+o.id+(o.payid?' · Pay ID '+o.payid:'')+(S.invNote?' · '+S.invNote:'')}}
 async function obSync(){if(!S.staffUser||OBB.run)return;const me=S.staffUser;OBB.run=1;try{
 for(const o of S.orders.slice()){if(o.payst!='Paid'||o.billId||!o.branch||OBB[o.id])continue;if(me.role!='super'&&o.branch!=me.branch)continue;if(!(o.lines||[]).length)continue;
 const ex=(S.bills||[]).find(b=>b.oid==o.id);OBB[o.id]=1;
