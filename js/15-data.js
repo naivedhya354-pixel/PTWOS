@@ -17,8 +17,8 @@ const dmDL=(str,name)=>{const a=document.createElement('a');a.href=URL.createObj
 function dmDownload(str,name){dmDL(str||JSON.stringify(dmPack()),name||dmName());if(!str){try{localStorage.setItem('ptows_lastdl',Date.now())}catch(e){}}toast('Backup download ho gaya ✓');if(!str)draw()}
 async function dmCopy(){const s=JSON.stringify(dmPack());try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast('Poora data copy ho gaya ('+dmKB(s)+')')}
 async function dmShare(){const s=JSON.stringify(dmPack()),nm=dmName(),file=new File([s],nm,{type:'application/json'});
-if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:nm,text:'PanchTatva app backup '+stD()});try{localStorage.setItem('ptows_lastdl',Date.now())}catch(e){}return}catch(e){if(e&&e.name=='AbortError')return}}
-dmDL(s,nm);toast('File download ho gayi — WhatsApp me attach karke bhejein');setTimeout(()=>window.open('https://wa.me/?text='+encodeURIComponent('PanchTatva app backup '+stD()+' (file attach karein)'),'_blank'),700)}
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:nm,text:'Veda Panchtatva app backup '+stD()});try{localStorage.setItem('ptows_lastdl',Date.now())}catch(e){}return}catch(e){if(e&&e.name=='AbortError')return}}
+dmDL(s,nm);toast('File download ho gayi — WhatsApp me attach karke bhejein');setTimeout(()=>window.open('https://wa.me/?text='+encodeURIComponent('Veda Panchtatva app backup '+stD()+' (file attach karein)'),'_blank'),700)}
 function dmAutoSet(on){try{localStorage.setItem('ptows_autobk',on?'1':'0')}catch(e){}if(on)dmTick();toast(on?'Auto backup ON':'Auto backup OFF');draw()}
 async function dmSnapNow(){await dmSnap('manual-snap');toast('Snapshot is device me save ho gaya');dmUp()}
 async function dmSnapGet(k){const L=await dmList();return L.find(x=>x.k==k)}
@@ -36,7 +36,7 @@ for(const k of g){if(k=='cat'){['products','kits','diseases','offers'].forEach(c
 for(const c of cols[k]){if(!FB){S[c]=[];continue}try{const sn=await db.collection(c).get();for(let i=0;i<sn.docs.length;i+=400){const b=db.batch();sn.docs.slice(i,i+400).forEach(d=>b.delete(d.ref));await b.commit()}}catch(e){errs.push(c+': '+e.code)}}}
 save();draw();toast(errs.length?'Kuch delete nahi hua → '+errs.join(', ')+' (Firestore rules me delete allow karein)':'Data delete ho gaya ✓ (pehle ka backup is device me safe hai)')}
 /* ---- restore ---- */
-async function dmRestore(f){const file=f.fl.files[0];if(!file)return toast('Backup file chunein');let o;try{o=JSON.parse(await file.text())}catch(e){return toast('File sahi nahi hai')}if(!o||o.app!=='PTOWS'||!o.data)return toast('Ye PanchTatva ka backup nahi hai');if(!await dmPw(f.pw.value))return toast('Password galat hai');
+async function dmRestore(f){const file=f.fl.files[0];if(!file)return toast('Backup file chunein');let o;try{o=JSON.parse(await file.text())}catch(e){return toast('File sahi nahi hai')}if(!o||o.app!=='PTOWS'||!o.data)return toast('Ye Veda Panchtatva ka backup nahi hai');if(!await dmPw(f.pw.value))return toast('Password galat hai');
 if(!confirm('Restore karne par maujooda data badal jayega. Pakka?'))return;try{await dmSnap('pre-restore')}catch(e){}const d=o.data;
 if(!FB){Object.keys(d).forEach(k=>{if(!['staff','users'].includes(k))S[k]=d[k]});save();draw();return toast('Restore ho gaya ✓')}
 ['products','kits','diseases',...DMM].forEach(k=>{if(d[k]!=null)S[k]=d[k]});save();const errs=[];
