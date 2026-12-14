@@ -9,7 +9,7 @@ const gLink=()=>S.baseUrl||location.href.split('#')[0].split('?')[0];
 /* ---------- Help & Support (WhatsApp) ---------- */
 function gWa(){let n=gDig(S.waNo);if(!n){const d=(S.branches||[]).flatMap(b=>b.docs||[]).find(x=>gDig(x.mob).length>=10);n=d?gDig(d.mob):''}return n.length==10?'91'+n:n}
 function gWaOpen(msg){const n=gWa();if(!n)return toast(H('सपोर्ट नंबर अभी सेट नहीं है','Support number is not set yet'));window.open('https://wa.me/'+n+'?text='+gE(msg),'_blank')}
-function gHelp(){gWaOpen('Namaste PanchTatva, mujhe help chahiye.'+(S.user?'\n'+S.user.name+' · '+S.user.mobile:''))}
+function gHelp(){gWaOpen('Namaste Veda Panchtatva, mujhe help chahiye.'+(S.user?'\n'+S.user.name+' · '+S.user.mobile:''))}
 (function(){const b=document.createElement('button');b.id='gsFab';b.type='button';b.setAttribute('aria-label','Help & Support');b.onclick=gHelp;b.innerHTML='💬 <span></span>';document.body.appendChild(b)})();
 
 /* ---------- Health-condition onboarding ---------- */
@@ -60,7 +60,7 @@ OPT.rfSt=(o,v)=>{if(!(o&&o.rfF>0&&o.refBy))return;
 if(!FB){const r=(S.referrals||[]).find(x=>x.orderId==o.id);if(r)r.st=v;return}db.collection('referrals').doc(o.id).set({st:v},{merge:true}).catch(e=>console.warn('referral:',e.code))};
 function rfWatch(){if(rfUn){try{rfUn()}catch(e){}rfUn=null}RFL=[];rfMode='cus';if(!FB||!S.user)return;
 try{rfUn=db.collection('referrals').where('refBy','==',S.user.mobile).onSnapshot(sn=>{RFL=sn.docs.map(x=>x.data());rd()},e=>console.warn('referrals:',e.code))}catch(e){}}
-function rfText(){return 'Namaste! PanchTatva Wellness & Organic Solutions app par asli organic products aur health guidance milti hai.\nApp: '+gLink()+'\nRegister karte waqt referral me mera mobile number '+S.user.mobile+' daalein — aapko pehle order par ₹'+rfVal()+' ki chhoot milegi.'}
+function rfText(){return 'Namaste! Veda Panchtatva Wellness & Organic Solutions app par asli organic products aur health guidance milti hai.\nApp: '+gLink()+'\nRegister karte waqt referral me mera mobile number '+S.user.mobile+' daalein — aapko pehle order par ₹'+rfVal()+' ki chhoot milegi.'}
 function rfShare(){const t=rfText();if(navigator.share){navigator.share({text:t}).catch(()=>{});return}window.open('https://wa.me/?text='+gE(t),'_blank')}
 function rfCopy(){const t=rfText();try{navigator.clipboard.writeText(t).then(()=>toast(H('कॉपी हो गया ✓','Copied ✓')))}catch(e){toast(t)}}
 
