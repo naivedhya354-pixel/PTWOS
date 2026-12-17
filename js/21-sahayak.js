@@ -3,6 +3,7 @@
    Uses the app's own functions (brDocs, schSlots, schOk, put, addC, go) so every rule of the normal booking form still applies. */
 (()=>{
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS=window.speechSynthesis;
+const _st=document.createElement('style');_st.textContent='.shBox>.shH,.shBox>.shC,.shBox>#shF{flex:0 0 auto}.shC button{flex:0 0 auto}#shBody{min-height:0;flex:1 1 auto}';document.head.appendChild(_st);
 let isOpen=0,ctx=null,rec=null,live=0,auto=0;const LOG=[];
 const say=(h,e)=>S.lang=='hi'?h:e,norm=s=>' '+String(s||'').toLowerCase().replace(/[.,!?।]/g,' ').replace(/\s+/g,' ').trim()+' ',has=(t,w)=>w.some(x=>t.includes(x));
 const NUM={'एक':1,ek:1,'दो':2,do:2,'तीन':3,teen:3,'चार':4,char:4,chaar:4,'पांच':5,'पाँच':5,paanch:5,panch:5,'छह':6,'छः':6,chhe:6,'सात':7,saat:7,'आठ':8,aath:8,'नौ':9,nau:9,'दस':10,das:10,'ग्यारह':11,gyarah:11,'बारह':12,barah:12};
@@ -167,7 +168,18 @@ let VOICES=[];const loadV=()=>{try{VOICES=TTS?TTS.getVoices():[]}catch(e){}};if(
 const muted=()=>{try{return localStorage.getItem('ptows_sh_mute')=='1'}catch(e){return false}};
 function pickVoice(lang){const l=lang.toLowerCase(),L=VOICES.filter(v=>String(v.lang||'').toLowerCase().replace('_','-').slice(0,2)==l.slice(0,2));if(!L.length)return null;
  const sc=v=>(String(v.lang).toLowerCase().replace('_','-')==l?4:0)+(/google|neural|natural|online|wavenet|enhanced|premium/i.test(v.name)?5:0)+(v.localService?0:1);return L.slice().sort((a,b)=>sc(b)-sc(a))[0]}
-function cleanSpeech(m){return String(m).replace(/https?:\/\/\S+/g,'').replace(/₹\s?(\d[\d,]*)/g,(_,n)=>n+(S.lang=='hi'?' रुपये':' rupees')).replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{27BF}\u{FE0F}\u{2B50}]/gu,'').replace(/[→·•|—–]/g,', ').replace(/(\d+)\)/g,'$1,').replace(/\n+/g,'. ').replace(/\s+/g,' ').replace(/([.,।]\s*){2,}/g,'$1').trim()}
+function cleanSpeech(m){const hi=S.lang=='hi',MO=hi?['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+ return String(m).replace(/https?:\/\/\S+/g,'')
+ .replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g,(_,d,mo,y)=>MO[+mo-1]?(+d)+' '+MO[+mo-1]+' '+y:_)
+ .replace(/(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/g,(_,a,b)=>a+(hi?' से ':' to ')+b)
+ .replace(/\s*[·•]\s*₹\s?(\d[\d,]*)/g,(_,n)=>'. '+(hi?'फीस ':'Fee ')+n.replace(/,/g,'')+(hi?' रुपये':' rupees')+'. ')
+ .replace(/\(\s*₹\s?(\d[\d,]*)\s*\)/g,(_,n)=>'. '+(hi?'फीस ':'Fee ')+n.replace(/,/g,'')+(hi?' रुपये':' rupees')+'. ')
+ .replace(/₹\s?(\d[\d,]*)/g,(_,n)=>n.replace(/,/g,'')+(hi?' रुपये':' rupees'))
+ .replace(/\bDr\.?\s/g,hi?'डॉक्टर ':'Doctor ')
+ .replace(/डॉ\.?\s/g,'डॉक्टर ')
+ .replace(/(\d+)\)\s*/g,(_,n)=>(hi?'विकल्प ':'Option ')+n+'. ')
+ .replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{27BF}\u{FE0F}\u{2B50}]/gu,'').replace(/[→·•|—–]/g,'. ').replace(/\n+/g,'. ')
+ .replace(/(\d)\s*,\s*(?=\d)/g,'$1. ').replace(/\s+/g,' ').replace(/([.,।]\s*){2,}/g,'$1 ').trim()}
 function speak(m){if(!TTS||!isOpen||muted())return;try{TTS.cancel();const lang=S.lang=='hi'?'hi-IN':'en-IN',txt=cleanSpeech(m);if(!txt)return;const parts=txt.match(/[^।.!?]+[।.!?]?/g)||[txt],v=pickVoice(lang);
  parts.forEach((x,i)=>{x=x.trim();if(!x)return;const u=new SpeechSynthesisUtterance(x);u.lang=lang;if(v)u.voice=v;u.rate=.94;u.pitch=1;if(i==parts.length-1)u.onend=()=>{if(auto&&ctx&&ctx.ask&&isOpen)listen()};TTS.speak(u)})}catch(e){}}
 function listen(){if(!SR)return toast(say('इस ब्राउज़र में आवाज़ नहीं चलती, कृपया टाइप करें','Voice not supported here, please type'));try{TTS&&TTS.cancel();rec=new SR();rec.lang=S.lang=='hi'?'hi-IN':'en-IN';rec.interimResults=false;rec.onstart=()=>{live=1;paint()};rec.onend=()=>{live=0;paint()};rec.onerror=e=>{live=0;auto=0;paint();if(e.error=='not-allowed')toast(say('माइक की अनुमति दें','Allow microphone permission'))};rec.onresult=e=>{auto=1;handle(e.results[0][0].transcript)};rec.start()}catch(e){live=0}}
