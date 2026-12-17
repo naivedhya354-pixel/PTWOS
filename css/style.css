@@ -242,3 +242,47 @@ nav div{max-width:720px}
 :root[data-theme=metal] .dots i.on{background:linear-gradient(180deg,#F0A878,#8A4520)}
 :root[data-theme=metal] #shFab,:root[data-theme=metal] #shMic,:root[data-theme=metal] .shm.u,:root[data-theme=metal] .gck:has(input:checked){background:linear-gradient(180deg,#F0A878,#C8703C 50%,#8A4520);color:#FFF8F0}
 @media(prefers-reduced-motion:reduce){:root[data-theme=metal] .btn::before{display:none}:root[data-theme=skeuo] .btn{transition:none}}
+
+/* ---------- Theme: Golden Shadow (gold-yellow, soft raised/pressed shadows, all text dark) ---------- */
+:root[data-theme=gold]{color-scheme:light;--bg:#EBC659;--card:#EFCB62;--ink:#2A1A02;--mut:#5A430E;--g:#5C3F04;--w:#5C3F04;--o:#8A5E08;--line:rgba(120,86,10,.35);--bad:#8F2A12;
+--sh-d:#BC9021;--sh-l:#FFE992}
+:root[data-theme=gold] body{background:linear-gradient(160deg,#F1CF69 0%,#EBC659 50%,#E3BB4A 100%) fixed,#EBC659;color:var(--ink);min-height:100vh}
+:root[data-theme=gold] h1,:root[data-theme=gold] h2,:root[data-theme=gold] .brand{font-family:Fraunces,Mukta,serif;color:#2A1A02;text-shadow:1px 1px 1px rgba(255,233,146,.9),-1px -1px 1px rgba(188,144,33,.35)}
+:root[data-theme=gold] h1{font-size:26px;letter-spacing:-.2px}
+:root[data-theme=gold] .brand small,:root[data-theme=gold] .mut{color:var(--mut);text-shadow:none}
+:root[data-theme=gold] .price{color:#2A1A02}
+:root[data-theme=gold] .mrp{color:var(--mut)}
+/* raised soft-shadow button; pressed = inset */
+:root[data-theme=gold] .btn{background:linear-gradient(145deg,#F4D16E,#E2BA4B);color:#2A1A02;border:0;border-radius:18px;padding:13px 16px;font-weight:800;box-shadow:6px 6px 13px var(--sh-d),-6px -6px 13px var(--sh-l);transition:box-shadow .12s}
+:root[data-theme=gold] .btn:active{box-shadow:inset 4px 4px 9px var(--sh-d),inset -4px -4px 9px var(--sh-l)}
+:root[data-theme=gold] .btn.sm{padding:6px 12px;border-radius:13px;box-shadow:4px 4px 9px var(--sh-d),-4px -4px 9px var(--sh-l)}
+:root[data-theme=gold] .btn.alt{background:transparent;color:#2A1A02;border:1.5px solid rgba(92,63,4,.55);box-shadow:none}
+:root[data-theme=gold] .btn.alt:active{box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
+:root[data-theme=gold] .btn:disabled{opacity:.5}
+:root[data-theme=gold] .card,:root[data-theme=gold] .tile{background:linear-gradient(145deg,#F3D06B,#E6BF50);border:0;border-radius:24px;box-shadow:8px 8px 18px var(--sh-d),-8px -8px 18px var(--sh-l)}
+:root[data-theme=gold] .tile:active{box-shadow:inset 5px 5px 11px var(--sh-d),inset -5px -5px 11px var(--sh-l)}
+:root[data-theme=gold] .hero{border-radius:28px;min-height:170px;border:0;color:#2A1A02;box-shadow:10px 10px 22px var(--sh-d),-10px -10px 22px var(--sh-l)}
+:root[data-theme=gold] .hero.w{background:linear-gradient(145deg,#F8DD85,#EBC659)}
+:root[data-theme=gold] .hero.o{background:linear-gradient(145deg,#EBC659,#DFB23F)}
+:root[data-theme=gold] .hero span{opacity:1;color:#3A2503}
+:root[data-theme=gold] nav div{background:linear-gradient(145deg,#F3D06B,#E6BF50);border:0;box-shadow:8px 8px 18px var(--sh-d),-8px -8px 18px var(--sh-l)}
+:root[data-theme=gold] nav a{color:#3A2503}
+:root[data-theme=gold] nav a.on{background:#E8C255;color:#2A1A02;box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l)}
+:root[data-theme=gold] .chip{background:linear-gradient(145deg,#F3D06B,#E6BF50);border:0;color:#2A1A02;box-shadow:3px 3px 7px var(--sh-d),-3px -3px 7px var(--sh-l)}
+:root[data-theme=gold] .chip[style*="var(--g)"]{background:#E8C255!important;color:#2A1A02!important;font-weight:800;box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
+:root[data-theme=gold] .lang{background:linear-gradient(145deg,#F3D06B,#E6BF50);border:0;color:#2A1A02;font-weight:800;box-shadow:4px 4px 9px var(--sh-d),-4px -4px 9px var(--sh-l)}
+:root[data-theme=gold] .lang:active{box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
+:root[data-theme=gold] input,:root[data-theme=gold] select,:root[data-theme=gold] textarea{background:#E8C255;border:0;border-radius:15px;color:#2A1A02;box-shadow:inset 4px 4px 9px var(--sh-d),inset -4px -4px 9px var(--sh-l)}
+:root[data-theme=gold] input::placeholder,:root[data-theme=gold] textarea::placeholder{color:#6B5016}
+:root[data-theme=gold] .step i{background:#E0B745;box-shadow:inset 2px 2px 4px var(--sh-d),inset -2px -2px 4px var(--sh-l)}
+:root[data-theme=gold] .step i.on{background:#5C3F04}
+:root[data-theme=gold] .note{background:#E8C255;color:#2A1A02;border-radius:14px;box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
+:root[data-theme=gold] .warn{background:#E8C255;color:#6E1C08;box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
+:root[data-theme=gold] .tag{background:#E8C255;color:#2A1A02;box-shadow:inset 2px 2px 4px var(--sh-d),inset -2px -2px 4px var(--sh-l)}
+:root[data-theme=gold] #toast{background:linear-gradient(145deg,#F8DD85,#EBC659);color:#2A1A02;font-weight:700;box-shadow:6px 6px 14px var(--sh-d),-4px -4px 10px var(--sh-l)}
+:root[data-theme=gold] .dots i{background:#D9AF3C}:root[data-theme=gold] .dots i.on{background:#5C3F04}
+:root[data-theme=gold] #shFab,:root[data-theme=gold] #shMic,:root[data-theme=gold] .shm.u,:root[data-theme=gold] .gck:has(input:checked){background:linear-gradient(145deg,#F4D16E,#E2BA4B);color:#2A1A02}
+:root[data-theme=gold] #shFab,:root[data-theme=gold] #shMic{box-shadow:5px 5px 12px var(--sh-d),-4px -4px 10px var(--sh-l)}
+:root[data-theme=gold] .shBox,:root[data-theme=gold] .gbox,:root[data-theme=gold] .bcb{background:#EFCB62;color:#2A1A02}
+:root[data-theme=gold] .eye,:root[data-theme=gold] a{color:#2A1A02}
+:root[data-theme=gold] th,:root[data-theme=gold] td,:root[data-theme=gold] label,:root[data-theme=gold] summary{color:#2A1A02}
