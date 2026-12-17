@@ -243,48 +243,49 @@ nav div{max-width:720px}
 :root[data-theme=metal] #shFab,:root[data-theme=metal] #shMic,:root[data-theme=metal] .shm.u,:root[data-theme=metal] .gck:has(input:checked){background:linear-gradient(180deg,#F0A878,#C8703C 50%,#8A4520);color:#FFF8F0}
 @media(prefers-reduced-motion:reduce){:root[data-theme=metal] .btn::before{display:none}:root[data-theme=skeuo] .btn{transition:none}}
 
-/* ---------- Theme: Golden Shadow (metallic gold yellow bg, soft raised/pressed shadows, Rosier-style rounded pills, all text dark) ---------- */
-:root[data-theme=gold]{color-scheme:light;--bg:#F1CB63;--card:#F6D874;--ink:#2A1A02;--mut:#5A430E;--g:#5C3F04;--w:#5C3F04;--o:#8A5E08;--line:rgba(120,86,10,.30);--bad:#8F2A12;--sh-d:#C49626;--sh-l:#FFF0AC;--gd:linear-gradient(145deg,#FFF1B8 0%,#F6D870 38%,#E8BC47 100%)}
-:root[data-theme=gold] body{background:linear-gradient(160deg,#FFF1B8 0%,#F6D56C 30%,#F1CB63 60%,#E6B94A 100%) fixed,#F1CB63;color:var(--ink);min-height:100vh}
-:root[data-theme=gold] h1,:root[data-theme=gold] h2{font-family:Fraunces,Mukta,serif;color:#2A1A02;text-transform:uppercase;letter-spacing:.04em;text-shadow:1px 1px 1px rgba(255,240,172,.95),-1px -1px 1px rgba(196,150,38,.35)}
-:root[data-theme=gold] h1{font-size:24px}
-:root[data-theme=gold] h2{font-size:17px}
-:root[data-theme=gold] .brand{font-family:Fraunces,Mukta,serif;color:#2A1A02;text-shadow:1px 1px 1px rgba(255,240,172,.95)}
-:root[data-theme=gold] .brand small,:root[data-theme=gold] .mut{color:var(--mut);text-shadow:none}
-:root[data-theme=gold] .price{color:#2A1A02}
-:root[data-theme=gold] .mrp{color:var(--mut)}
-/* raised metallic-gold pill buttons; pressed = inset */
-:root[data-theme=gold] .btn{background:linear-gradient(145deg,#FFF1B8 0%,#F3D168 45%,#DDAE3A 100%);color:#2A1A02;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:6px 6px 14px var(--sh-d),-6px -6px 14px var(--sh-l);transition:box-shadow .12s}
-:root[data-theme=gold] .btn:active{box-shadow:inset 4px 4px 9px var(--sh-d),inset -4px -4px 9px var(--sh-l)}
-:root[data-theme=gold] .btn.sm{padding:6px 14px;box-shadow:4px 4px 9px var(--sh-d),-4px -4px 9px var(--sh-l)}
-:root[data-theme=gold] .btn.alt{background:transparent;color:#2A1A02;border:1.5px solid rgba(92,63,4,.55);box-shadow:none}
-:root[data-theme=gold] .btn.alt:active{box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
-:root[data-theme=gold] .btn:disabled{opacity:.5}
-/* cards: soft gold plates, hairline highlight */
-:root[data-theme=gold] .card,:root[data-theme=gold] .tile{background:var(--gd);border:1px solid rgba(255,255,255,.6);border-radius:26px;box-shadow:8px 8px 18px var(--sh-d),-8px -8px 18px var(--sh-l)}
-:root[data-theme=gold] .tile:active{box-shadow:inset 5px 5px 11px var(--sh-d),inset -5px -5px 11px var(--sh-l)}
-:root[data-theme=gold] .hero{border-radius:30px;min-height:170px;border:1px solid rgba(255,255,255,.65);color:#2A1A02;box-shadow:10px 10px 22px var(--sh-d),-10px -10px 22px var(--sh-l)}
-:root[data-theme=gold] .hero.w{background:linear-gradient(135deg,#FFF8D6 0%,#FBE59A 40%,#F3D168 100%)}
-:root[data-theme=gold] .hero.o{background:linear-gradient(135deg,#FFF1B8 0%,#F1CB63 32%,#C99524 68%,#F1CB63 100%);text-shadow:0 1px 0 rgba(255,255,255,.5)}
-:root[data-theme=gold] .hero span{opacity:1;color:#3A2503}
-:root[data-theme=gold] nav div{background:var(--gd);border:1px solid rgba(255,255,255,.6);box-shadow:8px 8px 18px var(--sh-d),-8px -8px 18px var(--sh-l)}
-:root[data-theme=gold] nav a{color:#3A2503}
-:root[data-theme=gold] nav a.on{background:linear-gradient(145deg,#E8BC47,#F6D870);color:#2A1A02;box-shadow:inset 4px 4px 8px var(--sh-d),inset -4px -4px 8px var(--sh-l)}
-:root[data-theme=gold] .chip{background:var(--gd);border:1px solid rgba(255,255,255,.6);border-radius:999px;color:#2A1A02;box-shadow:3px 3px 7px var(--sh-d),-3px -3px 7px var(--sh-l)}
-:root[data-theme=gold] .chip[style*="var(--g)"]{background:linear-gradient(145deg,#E3B53F,#F1CB63)!important;color:#2A1A02!important;font-weight:800;box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
-:root[data-theme=gold] .lang{background:var(--gd);border:1px solid rgba(255,255,255,.6);color:#2A1A02;font-weight:800;box-shadow:4px 4px 9px var(--sh-d),-4px -4px 9px var(--sh-l)}
-:root[data-theme=gold] .lang:active{box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
-:root[data-theme=gold] input,:root[data-theme=gold] select,:root[data-theme=gold] textarea{background:#EBC456;border:0;border-radius:18px;color:#2A1A02;box-shadow:inset 4px 4px 9px var(--sh-d),inset -4px -4px 9px var(--sh-l)}
-:root[data-theme=gold] input::placeholder,:root[data-theme=gold] textarea::placeholder{color:#6B5016}
-:root[data-theme=gold] .step i{background:#E0B745;box-shadow:inset 2px 2px 4px var(--sh-d),inset -2px -2px 4px var(--sh-l)}
-:root[data-theme=gold] .step i.on{background:#5C3F04}
-:root[data-theme=gold] .note{background:#EBC456;color:#2A1A02;border-radius:16px;box-shadow:inset 3px 3px 7px var(--sh-d),inset -3px -3px 7px var(--sh-l)}
-:root[data-theme=gold] .warn{background:#EBC456;color:#6E1C08}
-:root[data-theme=gold] .tag{background:#EBC456;color:#2A1A02;box-shadow:inset 2px 2px 4px var(--sh-d),inset -2px -2px 4px var(--sh-l)}
-:root[data-theme=gold] #toast{background:linear-gradient(145deg,#FFF1B8,#F1CB63);color:#2A1A02;font-weight:700;box-shadow:6px 6px 14px var(--sh-d),-4px -4px 10px var(--sh-l)}
-:root[data-theme=gold] .dots i{background:#D9AF3C}:root[data-theme=gold] .dots i.on{background:#5C3F04}
-:root[data-theme=gold] #shFab,:root[data-theme=gold] #shMic,:root[data-theme=gold] .shm.u,:root[data-theme=gold] .gck:has(input:checked){background:linear-gradient(145deg,#FFF1B8,#F3D168 45%,#DDAE3A);color:#2A1A02}
-:root[data-theme=gold] #shFab,:root[data-theme=gold] #shMic{box-shadow:5px 5px 12px var(--sh-d),-4px -4px 10px var(--sh-l)}
-:root[data-theme=gold] .shBox,:root[data-theme=gold] .gbox,:root[data-theme=gold] .bcb{background:#F6D874;color:#2A1A02}
-:root[data-theme=gold] .eye,:root[data-theme=gold] a{color:#2A1A02}
-:root[data-theme=gold] th,:root[data-theme=gold] td,:root[data-theme=gold] label,:root[data-theme=gold] summary{color:#2A1A02}
+/* ---------- Theme: Rosier Cream (cream bg, white rounded cards, white pill chips, dark-brown selected pill, peach/yellow banners, serif caps headings) ---------- */
+:root[data-theme=cream]{color-scheme:light;--bg:#F6F3E8;--card:#FFFFFF;--ink:#2B1A0E;--mut:#7A7164;--g:#3F1F0E;--w:#3F1F0E;--o:#D7A143;--line:#E6E0D0;--bad:#B3361F}
+:root[data-theme=cream] body{background:#F6F3E8;color:var(--ink);min-height:100vh}
+:root[data-theme=cream] header{background:#FBF3E2;margin:0 -14px 6px;padding:12px 14px;border-bottom:1px solid #EFE6D0}
+:root[data-theme=cream] h1,:root[data-theme=cream] h2{font-family:Fraunces,Mukta,serif;font-weight:400;color:#2B1A0E;text-transform:uppercase;letter-spacing:.07em}
+:root[data-theme=cream] h1{font-size:25px;text-align:center;margin:18px 0 10px}
+:root[data-theme=cream] h2{font-size:17px}
+:root[data-theme=cream] .brand{font-family:Fraunces,Mukta,serif;color:#2B1A0E}
+:root[data-theme=cream] .brand small{color:var(--mut)}
+:root[data-theme=cream] .mut{color:var(--mut)}
+:root[data-theme=cream] .price{color:#2B1A0E}
+/* buttons: dark-brown pill (like the selected pill) */
+:root[data-theme=cream] .btn{background:#3F1F0E;color:#FBF3E2;border:0;border-radius:999px;padding:13px 20px;font-weight:700;box-shadow:none}
+:root[data-theme=cream] .btn:active{filter:brightness(1.25)}
+:root[data-theme=cream] .btn.sm{padding:6px 14px}
+:root[data-theme=cream] .btn.alt{background:#fff;color:#2B1A0E;border:1px solid #D9D1BC}
+:root[data-theme=cream] .btn:disabled{opacity:.45}
+/* white rounded cards, hairline border, barely-there shadow */
+:root[data-theme=cream] .card,:root[data-theme=cream] .tile{background:#fff;border:1px solid #EAE4D4;border-radius:24px;box-shadow:0 2px 10px rgba(60,40,10,.05)}
+:root[data-theme=cream] .tile{font-weight:600}
+/* banners */
+:root[data-theme=cream] .hero{border-radius:28px;min-height:170px;border:0;color:#2B1A0E;box-shadow:none}
+:root[data-theme=cream] .hero.w{background:linear-gradient(135deg,#F6CDB3 0%,#EDAE90 100%)}
+:root[data-theme=cream] .hero.o{background:linear-gradient(135deg,#F8E08F 0%,#F0C95A 100%)}
+:root[data-theme=cream] .hero span{opacity:1;color:#4A3420}
+/* nav: white pill bar, active = dark-brown pill */
+:root[data-theme=cream] nav div{background:#fff;border:1px solid #E6E0D0;box-shadow:0 6px 20px rgba(60,40,10,.10)}
+:root[data-theme=cream] nav a{color:#6B6254}
+:root[data-theme=cream] nav a.on{background:#3F1F0E;color:#FBF3E2}
+/* chips: white pill, selected = dark brown */
+:root[data-theme=cream] .chip{background:#fff;border:1px solid #E6E0D0;border-radius:999px;color:#2B1A0E}
+:root[data-theme=cream] .chip[style*="var(--g)"]{background:#3F1F0E!important;color:#FBF3E2!important;border-color:#3F1F0E;font-weight:600}
+:root[data-theme=cream] .lang{background:#fff;border:1px solid #E6E0D0;color:#2B1A0E;font-weight:700}
+:root[data-theme=cream] input,:root[data-theme=cream] select{background:#fff;border:1px solid #E6E0D0;border-radius:999px;color:#2B1A0E;padding:10px 16px}
+:root[data-theme=cream] textarea{background:#fff;border:1px solid #E6E0D0;border-radius:20px;color:#2B1A0E}
+:root[data-theme=cream] input::placeholder,:root[data-theme=cream] textarea::placeholder{color:#9A9082}
+:root[data-theme=cream] .step i{background:#E6E0D0}
+:root[data-theme=cream] .step i.on{background:#3F1F0E}
+:root[data-theme=cream] .note{background:#FBF3E2;color:#2B1A0E;border:1px solid #EFE2C0;border-radius:16px}
+:root[data-theme=cream] .warn{background:#FBE4DE;color:#7A2414;border-color:#F2C4B8}
+:root[data-theme=cream] .tag{background:#F6EBCB;color:#2B1A0E}
+:root[data-theme=cream] #toast{background:#3F1F0E;color:#FBF3E2}
+:root[data-theme=cream] .dots i{background:#E0D8C4}:root[data-theme=cream] .dots i.on{background:#3F1F0E}
+:root[data-theme=cream] #shFab,:root[data-theme=cream] #shMic,:root[data-theme=cream] .shm.u,:root[data-theme=cream] .gck:has(input:checked){background:#3F1F0E;color:#FBF3E2}
+:root[data-theme=cream] .shBox,:root[data-theme=cream] .gbox,:root[data-theme=cream] .bcb{background:#fff;color:#2B1A0E}
+:root[data-theme=cream] .eye,:root[data-theme=cream] a{color:#2B1A0E}
