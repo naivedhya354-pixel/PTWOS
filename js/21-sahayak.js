@@ -25,35 +25,52 @@ function pSlot(t,list){let h=null,mi=0;const mm=t.match(/(\d{1,2})[:.](\d{2})/);
 if(h==null)return null;const eve=has(t,['शाम','sham','pm','dopahar','दोपहर']),mor=has(t,['सुबह','subah',' am ']);if(!mor&&h<12&&(eve||h<8))h+=12;
 return list.find(s=>+s.slice(0,2)==h&&(!mi||+s.slice(3,5)==mi))||null}
 const pickBr=(t,ask)=>{const B=S.branches;if(B.length==1)return B[0];
-let b=B.find(x=>[x.id,...words(x.en).filter(w=>w!='opd'),...(ALIAS[x.id]||[])].some(w=>t.includes(w)));if(b)return b;
-if(ask){const i=ordIdx(t,B.length);if(i>=0)return B[i]}return null};
-const pickDoc=(L,t,ask)=>{if(L.length==1)return L[0];let d=L.find(x=>words(x.en).filter(w=>w!='dr').some(w=>t.includes(w)));if(d)return d;if(ask){const i=ordIdx(t,L.length);if(i>=0)return L[i]}return null};
+if(ask){const i=pickIdx(t,B.length);if(i>=0)return B[i]}
+return B.find(x=>[...words(x.en).filter(w=>!['opd','branch'].includes(w)),...(ALIAS[x.id]||[]),...(String(x.id).length>=3&&!/^\d+$/.test(x.id)?[String(x.id).toLowerCase()]:[])].some(w=>t.includes(w)))||null};
+const pickDoc=(L,t,ask)=>{if(!L.length)return null;if(L.length==1)return L[0];if(ask){const i=pickIdx(t,L.length);if(i>=0)return L[i]}
+const sc=L.map(d=>words(d.en).filter(w=>w!='dr'&&t.includes(w)).length),mx=Math.max(...sc);return mx>0&&sc.filter(x=>x==mx).length==1?L[sc.indexOf(mx)]:null};
 const dName=d=>fmtD(d);
 
-/* ---- booking dialogue ---- */
+/* ---- booking dialogue (step by step, every step has tappable options) ---- */
+const pickIdx=(t,n)=>t.trim().split(' ').length<=2?ordIdx(t,n):-1;
+const brList=()=>S.branches.map((b,i)=>(i+1)+') '+b.en+' ('+brDocs(b).length+' '+say('डॉक्टर','doctors')+')').join('\n');
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const freeSlots=c=>{const r=schSlots(c.br.id,c.doc.id,c.date);if(r.err)return{err:r.err};
+ const T=S.appts.filter(a=>a.date==c.date&&a.branch==c.br.id&&a.doctor==c.doc.en&&apS(a)!='Rejected').map(a=>tmM(a.slot));
+ let L=r.list.filter(x=>!T.some(m=>Math.abs(m-tmM(x.s))<r.dur));if(c.date==iso(new Date()))L=L.filter(x=>tmM(x.s)>nowMin());return{list:L}};
 function bookStep(t,start){
 if(!S.user){say_('पहले लॉगिन करें, फिर मैं अपॉइंटमेंट बुक कर दूँगा।','Please login first, then I can book your appointment.');close();need();return}
-const c=ctx=ctx||{k:'book'},ask=c.ask;c.ask=null;
+const c=ctx=ctx||{k:'book'},ask=c.ask;c.ask=null;c.opts=null;
 if(!c.br){const b=pickBr(t,ask=='br');if(b)c.br=b}
+if(c.br&&!brDocs(c.br).length){const n=c.br.en;c.br=null;c.doc=null;
+ if(!S.branches.some(b=>brDocs(b).length)){ctx=null;return say_('अभी किसी ब्रांच में डॉक्टर नहीं जुड़ा है। कृपया व्हाट्सएप सपोर्ट से संपर्क करें।','No doctor is listed in any branch yet. Please contact WhatsApp support.')}
+ c.ask='br';c.opts=S.branches.map((b,i)=>[b.en,String(i+1)]);
+ return say_(n+' में अभी कोई डॉक्टर नहीं जुड़ा है। दूसरी ब्रांच चुनिए:\n'+brList(),n+' has no doctor listed yet. Please choose another branch:\n'+brList())}
 if(c.br&&!c.doc){const d=pickDoc(brDocs(c.br),t,ask=='doc');if(d)c.doc=d}
 if(!c.date){const d=pDate(t);if(d)c.date=d}
-if(c.date&&c.date<iso(new Date())){c.date=null;say_('पिछली तारीख नहीं चल सकती। कोई आगे की तारीख बताइए।','That date is in the past. Please give a future date.');c.ask='date';return}
-if(c.br&&c.doc&&c.date&&!c.slot){const r=schSlots(c.br.id,c.doc.id,c.date);
- if(r.err){c.date=null;c.ask='date';return say_(r.err+'। दूसरी तारीख बताइए।',r.err+'. Please pick another date.')}
- const taken=S.appts.filter(a=>a.date==c.date&&a.branch==c.br.id&&a.doctor==c.doc.en&&apS(a)!='Rejected').map(a=>a.slot);c.free=r.list.map(x=>x.s).filter(s=>!taken.includes(s));
- if(!c.free.length){c.date=null;c.ask='date';return say_('इस दिन कोई स्लॉट खाली नहीं है। दूसरी तारीख बताइए।','No free slot that day. Please pick another date.')}
- const s=pSlot(t,c.free);if(s)c.slot=s}
-if(c.slot&&ask=='conf'){if(has(t,YES)){return submit(c)}if(has(t,NO)){ctx=null;return say_('ठीक है, अपॉइंटमेंट रद्द।','Okay, booking cancelled.')}}
+if(c.date&&c.date<iso(new Date())){c.date=null;c.ask='date';c.opts=[[say('आज','Today'),'आज'],[say('कल','Tomorrow'),'कल'],[say('परसों','Day after tomorrow'),'परसों']];return say_('पिछली तारीख नहीं चल सकती। कोई आगे की तारीख चुनिए।','That date is in the past. Please choose a future date.')}
+if(c.br&&c.doc&&c.date&&!c.slot){const r=freeSlots(c);
+ if(r.err){c.date=null;c.ask='date';c.opts=[[say('आज','Today'),'आज'],[say('कल','Tomorrow'),'कल'],[say('परसों','Day after tomorrow'),'परसों']];return say_(r.err+'। दूसरी तारीख चुनिए।',r.err+'. Please choose another date.')}
+ c.slots=r.list;if(!c.slots.length){c.date=null;c.ask='date';c.opts=[[say('कल','Tomorrow'),'कल'],[say('परसों','Day after tomorrow'),'परसों']];return say_('इस दिन कोई समय खाली नहीं है। दूसरी तारीख चुनिए।','No free time that day. Please choose another date.')}
+ let s=null;if(/[:.]\d\d|बजे|baje|\bam\b|\bpm\b/.test(t)){const p=pSlot(t,c.slots.map(x=>x.s));s=p&&c.slots.find(x=>x.s==p)}else if(ask=='slot'){const i=pickIdx(t,c.slots.length);if(i>=0)s=c.slots[i]}
+ if(s){c.slot=s.s;c.slotE=s.e}}
+if(c.slot&&ask=='conf'){if(has(t,YES))return submit(c);if(has(t,NO)){ctx=null;return say_('ठीक है, अपॉइंटमेंट बुक नहीं की।','Okay, booking cancelled.')}}
 /* next question */
-if(!c.br){c.ask='br';return say_('कौन सी ब्रांच? '+S.branches.map((b,i)=>(i+1)+') '+b.en).join(', '),'Which branch? '+S.branches.map((b,i)=>(i+1)+') '+b.en).join(', '))}
-if(!c.doc){c.ask='doc';const L=brDocs(c.br).map((d,i)=>(i+1)+') '+d.en+(+d.fee>0?' (₹'+d.fee+')':'')).join(', ');return say_('कौन से डॉक्टर? '+L,'Which doctor? '+L)}
-if(!c.date){c.ask='date';return say_(c.doc.en+' के लिए कौन सी तारीख? (आज, कल, या 15/12)','Which date for '+c.doc.en+'? (today, tomorrow, or 15/12)')}
-if(!c.slot){c.ask='slot';const L=c.free.join(', ');return say_('खाली समय: '+L+'। कौन सा समय?','Free times: '+L+'. Which time?')}
-c.ask='conf';const fee=+c.doc.fee>0?' · ₹'+c.doc.fee:'';
-say_('कन्फर्म करूँ? '+c.br.en+', '+c.doc.en+', '+dName(c.date)+', '+c.slot+fee+'. बोलिए "हाँ" या "नहीं"।','Confirm? '+c.br.en+', '+c.doc.en+', '+dName(c.date)+', '+c.slot+fee+'. Say "yes" or "no".')}
+if(!c.br){c.ask='br';c.opts=S.branches.map((b,i)=>[b.en,String(i+1)]);return say_('कौन सी ब्रांच में अपॉइंटमेंट लेनी है?\n'+brList(),'Which branch would you like to book?\n'+brList())}
+if(!c.doc){c.ask='doc';const L=brDocs(c.br);c.opts=L.map((d,i)=>[d.en,String(i+1)]);const s=L.map((d,i)=>(i+1)+') '+d.en+(d.sub?' — '+d.sub:'')+(+d.fee>0?' (₹'+d.fee+')':'')).join('\n');
+ return say_(c.br.en+' के डॉक्टर:\n'+s+'\nकिन डॉक्टर से मिलना है?',c.br.en+' doctors:\n'+s+'\nWhich doctor would you like to see?')}
+if(!c.date){c.ask='date';c.opts=[[say('आज','Today'),'आज'],[say('कल','Tomorrow'),'कल'],[say('परसों','Day after tomorrow'),'परसों']];return say_(c.doc.en+' के लिए कौन सी तारीख? ऊपर से चुनें या बोलिए (जैसे 15/12)।','Which date for '+c.doc.en+'? Tap below or say it (e.g. 15/12).')}
+if(!c.slot){c.ask='slot';c.opts=c.slots.slice(0,16).map((x,i)=>[x.s+' – '+x.e,String(i+1)]);const s=c.slots.slice(0,16).map((x,i)=>(i+1)+') '+x.s+' – '+x.e).join('\n');
+ return say_(dName(c.date)+' को खाली समय:\n'+s+'\nकौन सा समय चुनें?',dName(c.date)+' free times:\n'+s+'\nWhich time would you like?')}
+c.ask='conf';c.opts=[['✅ '+say('हाँ, कन्फर्म करें','Yes, confirm'),say('हाँ','yes')],['❌ '+say('नहीं','No'),say('नहीं','no')]];const fee=+c.doc.fee>0?' · ₹'+c.doc.fee:'';
+const sm=c.br.en+'\n'+c.doc.en+'\n'+dName(c.date)+', '+c.slot+(c.slotE?' – '+c.slotE:'')+fee;
+say_('कृपया जाँच लें:\n'+sm+'\nक्या मैं यह अपॉइंटमेंट कन्फर्म करूँ?','Please check:\n'+sm+'\nShall I confirm this appointment?')}
 function submit(c){if(coolChk('appt'))return;const m=schOk(c.br.id,c.doc.id,c.date,c.slot);if(m){ctx=null;return say_(m,m)}
-coolSet('appt');put('appts',{mobile:S.user.mobile,patient:S.user.name,doctor:c.doc.en,docId:c.doc.id,type:'In-person',branch:c.br.id,loc:bn(c.br.id),date:c.date,slot:c.slot,concern:'(Sahayak voice booking)',fee:+c.doc.fee||0,st:'Pending'});save();ctx=null;
-say_('अपॉइंटमेंट की रिक्वेस्ट डॉक्टर को भेज दी गई है। पुष्टि का इंतज़ार करें। "मेरी अपॉइंटमेंट" बोलकर देख सकते हैं।','Appointment request sent to the doctor. Waiting for confirmation. Say "my appointments" to view it.')}
+const f=freeSlots(c);if(f.list&&!f.list.some(x=>x.s==c.slot)){c.slot=null;say_('माफ़ कीजिए, यह समय अभी बुक हो गया। कृपया दूसरा समय चुनें।','Sorry, that time was just booked. Please choose another time.');return bookStep(' ')}
+coolSet('appt');put('appts',{mobile:S.user.mobile,patient:S.user.name,doctor:c.doc.en,docId:c.doc.id,type:'In-person',branch:c.br.id,loc:bn(c.br.id),date:c.date,slot:c.slot,concern:'(Veda Sahayak booking)',fee:+c.doc.fee||0,st:'Pending'});save();
+const fee=+c.doc.fee>0?' · ₹'+c.doc.fee:'',sm=c.br.en+'\n'+c.doc.en+'\n'+dName(c.date)+', '+c.slot+(c.slotE?' – '+c.slotE:'')+fee;
+ctx={k:'done',opts:[[say('मेरी अपॉइंटमेंट देखें','View my appointments'),say('मेरी अपॉइंटमेंट','my appointments')]]};
+say_('✅ आपकी अपॉइंटमेंट रिक्वेस्ट डॉक्टर को भेज दी गई है।\n'+sm+'\nस्थिति: पेंडिंग। डॉक्टर के कन्फर्म करते ही यहाँ और "मेरी अपॉइंटमेंट" में "कन्फर्म्ड" दिखेगा।','✅ Your appointment request has been sent to the doctor.\n'+sm+'\nStatus: Pending. Once the doctor confirms, it will show "Confirmed" here and in "My appointments".')}
 
 /* ---- Veda Sahayak knowledge base: answers customer questions about the app (static how-to + live data) ---- */
 const nmx=x=>S.lang=='hi'?(x.hi||x.en):x.en,L2=(h,e)=>S.lang=='hi'?h:e;
@@ -117,14 +134,16 @@ function kbAns(e){const[h,en]=e.a();say_(h,en)}
 /* ---- other intents ---- */
 function findP(t){const stop=['organic','natural','wellness','kit','and','the','pure'];let best=null,sc=0;
 [...S.products.map(p=>['p',p]),...S.kits.map(p=>['k',p])].forEach(([k,p])=>{const s=[...words(p.en),...words(p.hi||'')].filter(w=>!stop.includes(w)&&t.includes(w)).length;if(s>sc){sc=s;best=[k,p]}});return best}
-function handle(raw){const t=norm(raw);log('u',raw);
+function handle(raw){const t=norm(raw);log('u',raw);if(ctx&&ctx.k=='done')ctx=null;
 if(has(t,['रद्द','cancel','रहने दो','छोड़ो',' stop ',' band '])&&ctx){ctx=null;return say_('ठीक है, रद्द कर दिया।','Okay, cancelled.')}
 if(EMER.some(w=>t.includes(w)))return say_(tr('emer'),tr('emer'));
 if(ctx&&ctx.k=='book')return bookStep(t);
 if(has(t,['english','अंग्रेज़ी','angrezi'])){S.lang='en';save();draw();return say_('','Switched to English.')}
 if(has(t,['हिंदी','हिन्दी','hindi'])){S.lang='hi';save();draw();return say_('हिंदी चालू।','')}
-if(has(t,['मेरी अपॉइंटमेंट','meri appointment','my appointment','mere appointment'])){if(!S.user){close();need();return}go('mine','appts');close();return say_('आपकी अपॉइंटमेंट खोल दी।','Opened your appointments.')}
-if(has(t,['बुक','book','अपॉइंटमेंट','appointment','मिलना','दिखाना','dikhana','परामर्श','consult'])){ctx=null;return bookStep(t,1)}
+{const my=has(t,['मेरे','मेरी','मेरा','mere','meri','mera','my ']);
+const PG=[[['health record','हेल्थ रिकॉर्ड','स्वास्थ्य रिकॉर्ड','रिकॉर्ड','records'],['mine','records'],'आपके हेल्थ रिकॉर्ड खोल दिए।','Opened your health records.'],[['diet plan','डाइट प्लान','diet'],['mine','diets'],'आपके डाइट प्लान खोल दिए।','Opened your diet plans.'],[['prescription','प्रिस्क्रिप्शन','पर्ची'],['rx'],'आपके प्रिस्क्रिप्शन खोल दिए।','Opened your prescriptions.'],[['appointment','अपॉइंटमेंट'],['mine','appts'],'आपकी अपॉइंटमेंट खोल दी।','Opened your appointments.'],[['order','ऑर्डर'],['orders'],'आपके ऑर्डर खोल दिए।','Opened your orders.']];
+if(my&&!has(t,['बुक','book','जोड़','add'])){for(const[k,r,h,e]of PG)if(has(t,k)){if(!S.user){close();need();return}go(...r);close();return say_(h,e)}}}
+if(has(t,['बुक','book','अपॉइंटमेंट','appointment','मिलना','दिखाना','dikhana','परामर्श','consult'])&&!(isQ(t,raw)&&has(t,['कैसे','kaise','how ','तरीका','process','फीस','fee']))){ctx=null;return bookStep(t,1)}
 const p=findP(t);
 if(p&&has(t,['जोड़','jod','डाल','dal ','add','खरीद','kharid','buy','चाहिए','chahiye','मंगवा','mangwa','order'])){const[k,x]=p;let v=0;if(k=='p'&&x.vars.length>1){const j=x.vars.findIndex(q=>t.includes(String(q.s).toLowerCase()));if(j>=0)v=j}
 addC(k,x.id,v);const pr=k=='p'?ep(x,x.vars[v]).price:x.price;return say_((x.hi||x.en)+' कार्ट में जोड़ दिया (₹'+pr+')। "कार्ट खोलो" बोलिए।',x.en+' added to cart (₹'+pr+'). Say "open cart".')}
@@ -144,14 +163,20 @@ say_('मैं ऐप के बारे में आपके सवाल�
 /* ---- UI ---- */
 function say_(h,e,noLog){const m=S.lang=='hi'?h:e;if(!m)return;log('a',m);if(!noLog)speak(m)}
 function log(w,m){LOG.push({w,m});if(LOG.length>30)LOG.shift();paint()}
-function speak(m){if(!TTS||!isOpen)return;try{TTS.cancel();const u=new SpeechSynthesisUtterance(m);u.lang=S.lang=='hi'?'hi-IN':'en-IN';u.onend=()=>{if(auto&&ctx&&ctx.ask&&isOpen)listen()};TTS.speak(u)}catch(e){}}
+let VOICES=[];const loadV=()=>{try{VOICES=TTS?TTS.getVoices():[]}catch(e){}};if(TTS){loadV();try{TTS.onvoiceschanged=loadV}catch(e){}}
+const muted=()=>{try{return localStorage.getItem('ptows_sh_mute')=='1'}catch(e){return false}};
+function pickVoice(lang){const l=lang.toLowerCase(),L=VOICES.filter(v=>String(v.lang||'').toLowerCase().replace('_','-').slice(0,2)==l.slice(0,2));if(!L.length)return null;
+ const sc=v=>(String(v.lang).toLowerCase().replace('_','-')==l?4:0)+(/google|neural|natural|online|wavenet|enhanced|premium/i.test(v.name)?5:0)+(v.localService?0:1);return L.slice().sort((a,b)=>sc(b)-sc(a))[0]}
+function cleanSpeech(m){return String(m).replace(/https?:\/\/\S+/g,'').replace(/₹\s?(\d[\d,]*)/g,(_,n)=>n+(S.lang=='hi'?' रुपये':' rupees')).replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{27BF}\u{FE0F}\u{2B50}]/gu,'').replace(/[→·•|—–]/g,', ').replace(/(\d+)\)/g,'$1,').replace(/\n+/g,'. ').replace(/\s+/g,' ').replace(/([.,।]\s*){2,}/g,'$1').trim()}
+function speak(m){if(!TTS||!isOpen||muted())return;try{TTS.cancel();const lang=S.lang=='hi'?'hi-IN':'en-IN',txt=cleanSpeech(m);if(!txt)return;const parts=txt.match(/[^।.!?]+[।.!?]?/g)||[txt],v=pickVoice(lang);
+ parts.forEach((x,i)=>{x=x.trim();if(!x)return;const u=new SpeechSynthesisUtterance(x);u.lang=lang;if(v)u.voice=v;u.rate=.94;u.pitch=1;if(i==parts.length-1)u.onend=()=>{if(auto&&ctx&&ctx.ask&&isOpen)listen()};TTS.speak(u)})}catch(e){}}
 function listen(){if(!SR)return toast(say('इस ब्राउज़र में आवाज़ नहीं चलती, कृपया टाइप करें','Voice not supported here, please type'));try{TTS&&TTS.cancel();rec=new SR();rec.lang=S.lang=='hi'?'hi-IN':'en-IN';rec.interimResults=false;rec.onstart=()=>{live=1;paint()};rec.onend=()=>{live=0;paint()};rec.onerror=e=>{live=0;auto=0;paint();if(e.error=='not-allowed')toast(say('माइक की अनुमति दें','Allow microphone permission'))};rec.onresult=e=>{auto=1;handle(e.results[0][0].transcript)};rec.start()}catch(e){live=0}}
-function paint(){const b=document.getElementById('shBody');if(!b)return;b.innerHTML=LOG.map(x=>`<div class="shm ${x.w}">${esc(x.m).replace(/\n/g,'<br>')}</div>`).join('');b.scrollTop=b.scrollHeight;const m=document.getElementById('shMic');if(m)m.classList.toggle('on',!!live)}
-function chips(){return(S.lang=='hi'?[['ऐप में क्या-क्या है?'],['अपॉइंटमेंट बुक करो'],['डिलीवरी चार्ज कितना है?'],['मेरे ऑर्डर कहाँ हैं'],['व्हाट्सएप सपोर्ट']]:[['What is in the app?'],['Book appointment'],['Delivery charge?'],['Where is my order'],['WhatsApp support']]).map(c=>`<button type="button" data-q="${esc(c[0])}">${esc(c[0])}</button>`).join('')}
+function paint(){const b=document.getElementById('shBody');if(!b)return;b.innerHTML=LOG.map(x=>`<div class="shm ${x.w}">${esc(x.m).replace(/\n/g,'<br>')}</div>`).join('');b.scrollTop=b.scrollHeight;const m=document.getElementById('shMic');if(m)m.classList.toggle('on',!!live);const C=document.querySelector('#shSheet .shC');if(C){const h=chips();if(C.dataset.h!==h){C.dataset.h=h;C.innerHTML=h;C.querySelectorAll('button').forEach(x=>x.onclick=()=>{auto=0;handle(x.dataset.q)})}}}
+function chips(){const o=ctx&&ctx.opts;return(o||(S.lang=='hi'?[['ऐप में क्या-क्या है?'],['अपॉइंटमेंट बुक करो'],['डिलीवरी चार्ज कितना है?'],['मेरे ऑर्डर कहाँ हैं'],['व्हाट्सएप सपोर्ट']]:[['What is in the app?'],['Book appointment'],['Delivery charge?'],['Where is my order'],['WhatsApp support']])).map(c=>`<button type="button" data-q="${esc(c[1]||c[0])}">${esc(c[0])}</button>`).join('')}
 function openS(){if(isOpen)return;isOpen=1;let s=document.getElementById('shSheet');if(!s){s=document.createElement('div');s.id='shSheet';document.body.appendChild(s)}
-s.innerHTML=`<div class="shBox"><div class="shH"><b>🎙 ${say('वेदा सहायक','Veda Sahayak')}</b><button type="button" id="shX" aria-label="close">✕</button></div><div id="shBody"></div><div class="shC">${chips()}</div><form id="shF"><button type="button" id="shMic" aria-label="mic">🎙</button><input id="shI" autocomplete="off" placeholder="${say('बोलिए या यहाँ लिखिए…','Speak or type here…')}"><button class="btn sm">➤</button></form></div>`;
+s.innerHTML=`<div class="shBox"><div class="shH"><b>🎙 ${say('वेदा सहायक','Veda Sahayak')}</b><span><button type="button" id="shV" aria-label="voice">${muted()?'🔇':'🔊'}</button><button type="button" id="shX" aria-label="close">✕</button></span></div><div id="shBody"></div><div class="shC">${chips()}</div><form id="shF"><button type="button" id="shMic" aria-label="mic">🎙</button><input id="shI" autocomplete="off" placeholder="${say('बोलिए या यहाँ लिखिए…','Speak or type here…')}"><button class="btn sm">➤</button></form></div>`;
 s.style.display='flex';if(!LOG.length)log('a',say('नमस्ते! मैं वेदा सहायक हूँ। माइक दबाकर बोलिए या लिखिए: ऐप के बारे में कोई भी सवाल, अपॉइंटमेंट बुक करना, डॉक्टर की फीस, ऑर्डर की स्थिति, कार्ट में सामान, या व्हाट्सएप सपोर्ट।','Namaste! I am Veda Sahayak. Tap the mic or type: any question about the app, book appointment, doctor fees, order status, add items to cart, or WhatsApp support.'));paint();
-document.getElementById('shX').onclick=close;s.onclick=e=>{if(e.target==s)close()};
+document.getElementById('shX').onclick=close;document.getElementById('shV').onclick=e=>{const m=!muted();try{localStorage.setItem('ptows_sh_mute',m?'1':'0')}catch(x){}e.currentTarget.textContent=m?'🔇':'🔊';if(m){try{TTS&&TTS.cancel()}catch(x){}}};s.onclick=e=>{if(e.target==s)close()};
 document.getElementById('shMic').onclick=()=>{live&&rec?rec.stop():(auto=1,listen())};
 document.getElementById('shF').onsubmit=e=>{e.preventDefault();const i=document.getElementById('shI');if(i.value.trim()){auto=0;handle(i.value);i.value=''}};
 s.querySelectorAll('.shC button').forEach(b=>b.onclick=()=>{auto=0;handle(b.dataset.q)})}
