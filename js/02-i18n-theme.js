@@ -23,9 +23,9 @@ if(p.tagName=='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',t);const
 root.querySelectorAll('[placeholder]').forEach(e=>e.setAttribute('placeholder',ahT(e.getAttribute('placeholder'))))}
 const toastHi=m=>{if(S.lang!='hi')return m;let x;if(AHT[m]!==undefined)return AHT[m];if(x=String(m).match(/^Video too long: max (\d+) sec$/))return 'वीडियो बहुत लंबा है: अधिकतम '+x[1]+' सेकंड';if(x=String(m).match(/^Video upload failed: (.*)$/))return 'वीडियो अपलोड नहीं हुआ: '+x[1];return m};
 {const _cf=window.confirm.bind(window);window.confirm=m=>_cf(S.lang=='hi'&&ACF[m]?ACF[m]:m)}
-/* ===== THEMES: Royal Ivory & Antique Gold (default) + complementary Forest dark. All CSS lives in css/royal.css ===== */
-const THEMES=[['royal','Royal Ivory & Antique Gold','रॉयल आइवरी और एंटीक गोल्ड'],['royal-d','Royal Forest Dark','रॉयल फॉरेस्ट डार्क']];
-const THC={royal:['#F8F4E9','#C69A3A'],'royal-d':['#14271C','#E5C987']};
+/* ===== THEMES: Royal Ivory & Antique Gold (default) + complementary Bronze Night dark. All CSS lives in css/royal.css ===== */
+const THEMES=[['royal','Royal Ivory & Antique Gold','रॉयल आइवरी और एंटीक गोल्ड'],['royal-d','Royal Bronze Night','रॉयल ब्रॉन्ज़ नाइट']];
+const THC={royal:['#FEEFC0','#DB9E24'],'royal-d':['#1F150A','#F3D27A']};
 /* Gold-embossed SVG icon set (gradient defined once in #dgDefs) */
 const DGI=(()=>{const s=(p,st)=>'<svg class="dgi" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="'+(st||'url(#dgG)')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';return{
 home:s('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>'),
