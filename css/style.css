@@ -289,3 +289,50 @@ nav div{max-width:720px}
 :root[data-theme=cream] #shFab,:root[data-theme=cream] #shMic,:root[data-theme=cream] .shm.u,:root[data-theme=cream] .gck:has(input:checked){background:#3F1F0E;color:#FBF3E2}
 :root[data-theme=cream] .shBox,:root[data-theme=cream] .gbox,:root[data-theme=cream] .bcb{background:#fff;color:#2B1A0E}
 :root[data-theme=cream] .eye,:root[data-theme=cream] a{color:#2B1A0E}
+
+/* ---------- Theme: Golden Ivory (off-white bg, white rounded cards, white pill chips, golden selected pills & banners, all text dark) ---------- */
+:root[data-theme=ivory]{color-scheme:light;--bg:#F8F5EC;--card:#FFFFFF;--ink:#2B1A0E;--mut:#76695A;--g:#7A5608;--w:#7A5608;--o:#D9A92E;--line:#EADFBF;--bad:#B3361F;--gd:linear-gradient(135deg,#F8DD84 0%,#F1CB63 50%,#DDAE35 100%)}
+:root[data-theme=ivory] body{background:#F8F5EC;color:var(--ink);min-height:100vh}
+:root[data-theme=ivory] header{background:#FBF4DC;margin:0 -14px 6px;padding:12px 14px;border-bottom:1px solid #EFE3BE}
+:root[data-theme=ivory] h1,:root[data-theme=ivory] h2{font-family:Fraunces,Mukta,serif;font-weight:400;color:#2B1A0E;text-transform:uppercase;letter-spacing:.07em}
+:root[data-theme=ivory] h1{font-size:25px;text-align:center;margin:18px 0 10px}
+:root[data-theme=ivory] h2{font-size:17px}
+:root[data-theme=ivory] .brand{font-family:Fraunces,Mukta,serif;color:#2B1A0E}
+:root[data-theme=ivory] .brand small,:root[data-theme=ivory] .mut{color:var(--mut)}
+:root[data-theme=ivory] .price{color:#2B1A0E}
+/* golden pill buttons, dark text */
+:root[data-theme=ivory] .btn{background:var(--gd);color:#2B1A0E;border:1px solid #E2BC4E;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:0 3px 10px rgba(201,149,36,.28)}
+:root[data-theme=ivory] .btn:active{filter:brightness(.94)}
+:root[data-theme=ivory] .btn.sm{padding:6px 14px}
+:root[data-theme=ivory] .btn.alt{background:#fff;color:#2B1A0E;border:1px solid #E2CF93;box-shadow:none}
+:root[data-theme=ivory] .btn:disabled{opacity:.45}
+/* white rounded cards with soft gold hairline */
+:root[data-theme=ivory] .card,:root[data-theme=ivory] .tile{background:#fff;border:1px solid #EFE3BE;border-radius:24px;box-shadow:0 2px 12px rgba(160,120,20,.08)}
+:root[data-theme=ivory] .tile{font-weight:600}
+/* golden banners */
+:root[data-theme=ivory] .hero{border-radius:28px;min-height:170px;border:0;color:#2B1A0E;box-shadow:none}
+:root[data-theme=ivory] .hero.w{background:linear-gradient(135deg,#FCF1C9 0%,#F6DE8B 100%)}
+:root[data-theme=ivory] .hero.o{background:linear-gradient(135deg,#F6D870 0%,#E5B93F 100%)}
+:root[data-theme=ivory] .hero span{opacity:1;color:#4A3420}
+/* nav: white pill bar, active = golden pill with dark text */
+:root[data-theme=ivory] nav div{background:#fff;border:1px solid #EFE3BE;box-shadow:0 6px 20px rgba(160,120,20,.14)}
+:root[data-theme=ivory] nav a{color:#6B6254}
+:root[data-theme=ivory] nav a.on{background:var(--gd);color:#2B1A0E;box-shadow:0 3px 8px rgba(201,149,36,.35)}
+/* chips */
+:root[data-theme=ivory] .chip{background:#fff;border:1px solid #EADFBF;border-radius:999px;color:#2B1A0E}
+:root[data-theme=ivory] .chip[style*="var(--g)"]{background:var(--gd)!important;color:#2B1A0E!important;border-color:#E2BC4E;font-weight:700}
+:root[data-theme=ivory] .lang{background:#fff;border:1px solid #EADFBF;color:#2B1A0E;font-weight:700}
+:root[data-theme=ivory] input,:root[data-theme=ivory] select{background:#fff;border:1px solid #EADFBF;border-radius:999px;color:#2B1A0E;padding:10px 16px}
+:root[data-theme=ivory] textarea{background:#fff;border:1px solid #EADFBF;border-radius:20px;color:#2B1A0E}
+:root[data-theme=ivory] input::placeholder,:root[data-theme=ivory] textarea::placeholder{color:#9A907C}
+:root[data-theme=ivory] .step i{background:#EADFBF}
+:root[data-theme=ivory] .step i.on{background:#D9A92E}
+:root[data-theme=ivory] .note{background:#FBF4DC;color:#2B1A0E;border:1px solid #EFE0A8;border-radius:16px}
+:root[data-theme=ivory] .warn{background:#FBE4DE;color:#7A2414;border-color:#F2C4B8}
+:root[data-theme=ivory] .tag{background:#F8E7A8;color:#2B1A0E}
+:root[data-theme=ivory] #toast{background:var(--gd);color:#2B1A0E;font-weight:700;border:1px solid #E2BC4E}
+:root[data-theme=ivory] .dots i{background:#E9DFC2}:root[data-theme=ivory] .dots i.on{background:#D9A92E}
+:root[data-theme=ivory] #shFab,:root[data-theme=ivory] #shMic,:root[data-theme=ivory] .shm.u,:root[data-theme=ivory] .gck:has(input:checked){background:var(--gd);color:#2B1A0E}
+:root[data-theme=ivory] #shFab{box-shadow:0 4px 12px rgba(201,149,36,.4)}
+:root[data-theme=ivory] .shBox,:root[data-theme=ivory] .gbox,:root[data-theme=ivory] .bcb{background:#fff;color:#2B1A0E}
+:root[data-theme=ivory] .eye,:root[data-theme=ivory] a{color:#2B1A0E}
