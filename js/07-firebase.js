@@ -16,7 +16,7 @@ const up={st:v,hist:firebase.firestore.FieldValue.arrayUnion({st:v,ts:Date.now()
 function dS(i){if(!confirm('Delete login?'))return;if(!FB){S.staff.splice(i,1);save();return draw()}db.collection('staff').doc(S.staff[i].uid).delete().then(()=>toast('Access removed')).catch(e=>toast(e.code))}
 /* catalog is split: config/meta (small settings) + one document per product / kit / disease (collections: products, kits, diseases) */
 const CC=['products','kits','diseases'],LAST={products:{},kits:{},diseases:{},meta:''},RDY={};let LEG=null;
-const metaOf=()=>({cats:S.cats,pcats:S.pcats,branches:S.branches,offers:S.offers,qs:S.qs,baseUrl:S.baseUrl||'',fees:S.fees||{},gstDef:S.gstDef!=null?S.gstDef:5,gstMode:S.gstMode||'incl',invNote:S.invNote||'',rzKey:S.rzKey||'',waNo:S.waNo||'',rvUrl:S.rvUrl||'',ytUrl:S.ytUrl||'',gmUrl:S.gmUrl||'',igUrl:S.igUrl||'',mapUrl:S.mapUrl||'',callNo:S.callNo||'',rfv:S.rfv!=null?S.rfv:100});
+const metaOf=()=>({cats:S.cats,pcats:S.pcats,branches:S.branches,offers:S.offers,qs:S.qs,baseUrl:S.baseUrl||'',fees:S.fees||{},gstDef:S.gstDef!=null?S.gstDef:5,gstMode:S.gstMode||'incl',invNote:S.invNote||'',rzKey:S.rzKey||'',waNo:S.waNo||'',rvUrl:S.rvUrl||'',ytUrl:S.ytUrl||'',gmUrl:S.gmUrl||'',igUrl:S.igUrl||'',fbUrl:S.fbUrl||'',mapUrl:S.mapUrl||'',callNo:S.callNo||'',rfv:S.rfv!=null?S.rfv:100});
 function catSave(){if(!catReady||!db)return;const ops=[];
 CC.forEach(c=>{const cur={};S[c].forEach((x,i)=>{if(x.ord==null)x.ord=Date.now()+i;cur[x.id]=JSON.stringify(x);if(LAST[c][x.id]!==cur[x.id])ops.push(b=>b.set(db.collection(c).doc(String(x.id)),clean(x)))});
 Object.keys(LAST[c]).forEach(id=>{if(!(id in cur))ops.push(b=>b.delete(db.collection(c).doc(id)))});LAST[c]=cur});
