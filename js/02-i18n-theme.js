@@ -23,8 +23,8 @@ if(p.tagName=='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',t);const
 root.querySelectorAll('[placeholder]').forEach(e=>e.setAttribute('placeholder',ahT(e.getAttribute('placeholder'))))}
 const toastHi=m=>{if(S.lang!='hi')return m;let x;if(AHT[m]!==undefined)return AHT[m];if(x=String(m).match(/^Video too long: max (\d+) sec$/))return 'वीडियो बहुत लंबा है: अधिकतम '+x[1]+' सेकंड';if(x=String(m).match(/^Video upload failed: (.*)$/))return 'वीडियो अपलोड नहीं हुआ: '+x[1];return m};
 {const _cf=window.confirm.bind(window);window.confirm=m=>_cf(S.lang=='hi'&&ACF[m]?ACF[m]:m)}
-const THEMES=[['ptows','PTOWS Gold','पीटॉव्स गोल्ड'],['skeuo','Skeuomorphic Copper','स्क्यूमॉर्फिक कॉपर'],['metal','Metallic UI','मेटैलिक UI'],['cream','Rosier Cream','रोज़ियर क्रीम'],['ivory','Golden Ivory','गोल्डन आइवरी'],['prestige-l','Chocolate Prestige · Light','चॉकलेट प्रेस्टीज · लाइट'],['prestige-d','Chocolate Prestige · Dark','चॉकलेट प्रेस्टीज · डार्क']];
-const THC={ptows:['#04150B','#E8B94A'],skeuo:['#C8703C','#F1CB63'],metal:['#E3E6EA','#C8703C'],cream:['#F6F3E8','#3F1F0E'],ivory:['#F8F5EC','#D9A92E'],'prestige-l':['#F5EBDD','#B87345'],'prestige-d':['#24150F','#D6B77A']};
+const THEMES=[['ptows','PTOWS Gold','पीटॉव्स गोल्ड'],['skeuo','Skeuomorphic Copper','स्क्यूमॉर्फिक कॉपर'],['metal','Metallic UI','मेटैलिक UI'],['cream','Rosier Cream','रोज़ियर क्रीम'],['ivory','Golden Ivory','गोल्डन आइवरी'],['prestige-l','Chocolate Prestige · Light','चॉकलेट प्रेस्टीज · लाइट'],['prestige-d','Chocolate Prestige · Dark','चॉकलेट प्रेस्टीज · डार्क'],['divine','Divine Glow','डिवाइन ग्लो']];
+const THC={ptows:['#04150B','#E8B94A'],skeuo:['#C8703C','#F1CB63'],metal:['#E3E6EA','#C8703C'],cream:['#F6F3E8','#3F1F0E'],ivory:['#F8F5EC','#D9A92E'],'prestige-l':['#F5EBDD','#B87345'],'prestige-d':['#24150F','#D6B77A'],divine:['#F8F5ED','#C6A15B']};
 (function(){try{const o=document.getElementById('thp');if(o)o.remove();const s=document.createElement('style');s.id='thp';s.textContent=`/* ================= CHOCOLATE PRESTIGE (2 themes): prestige-l = Light Luxury | prestige-d = Dark Luxury =================
    Central tokens: --cp-* (palette) are shared; each mode maps them to the app's --bg/--card/--ink/... variables. */
 :root[data-theme^=prestige]{
@@ -95,8 +95,96 @@ const THC={ptows:['#04150B','#E8B94A'],skeuo:['#C8703C','#F1CB63'],metal:['#E3E6
 :root[data-theme^=prestige] .shm.u,:root[data-theme^=prestige] .gck:has(input:checked){background:var(--cp-copper-grad);color:#fff}
 :root[data-theme^=prestige] .shBox,:root[data-theme^=prestige] .gbox,:root[data-theme^=prestige] .bcb{background:var(--card);color:var(--ink);border-color:var(--cp-border)}
 @media(prefers-reduced-motion:reduce){:root[data-theme^=prestige] *{transition:none!important}}`;document.head.appendChild(s)}catch(e){}})();
+
+/* ===== Divine Glow: SVG gold icon system + CSS (injected from JS so it never depends on a cached style.css) ===== */
+const DGI=(()=>{const s=p=>'<svg class="dgi" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="url(#dgG)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';return{
+home:s('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>'),
+dis:s('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 11.5h2l1.2-2 1.6 3.5 1.2-1.5h2"/>'),
+shop:s('<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19 14 10"/>'),
+cart:s('<path d="M3 4h2.5l2 11h10.5l2-8H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>'),
+acct:s('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>'),
+palette:s('<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r=".9"/><circle cx="10" cy="7.5" r=".9"/><circle cx="14.5" cy="7.5" r=".9"/>'),
+admin:s('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+out:s('<path d="M14 4h5v16h-5"/><path d="M4 12h10"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/>')}})();
+(function(){try{const o=document.getElementById('thd');if(o)o.remove();const s=document.createElement('style');s.id='thd';s.textContent=`/* ===== DIVINE GLOW - BACKLIT IVORY & GOLD (theme id: divine) =====
+   Tokens (--dg-*) are centralised here; reusable classes: divine-glow-icon / -button / -card / -navigation / -surface */
+:root[data-theme=divine]{color-scheme:light;
+--dg-ivory:#F8F5ED;--dg-pearl:#FFFDF8;--dg-cream:#F0EBDD;
+--dg-royal:#C6A15B;--dg-antique:#A77B36;--dg-champ:#E5C98B;--dg-light:#F3DFAE;
+--dg-ink:#332A20;--dg-ink2:#756B5D;--dg-goldtxt:#98713B;--dg-goldtxt-d:#8A6430;
+--dg-shadow:rgba(112,79,32,.18);--dg-glow:rgba(218,177,94,.30);--dg-ambient:rgba(255,225,157,.45);
+--dg-ring:linear-gradient(180deg,#F6DE8B 0%,#C6A15B 28%,#9A6A14 52%,#C6A15B 78%,#F3DFAE 100%);
+--dg-ring-soft:linear-gradient(180deg,#F3DFAE 0%,#D2B26C 45%,#B58A3E 100%);
+--dg-btn-fill:linear-gradient(180deg,#FBEFC8 0%,#F3DFAE 55%,#E9CF93 100%);
+--dg-pearl-fill:linear-gradient(180deg,#FFFFFF 0%,#FFF9E8 100%);
+--dg-card-shadow:inset 0 1px 0 #fff,inset 0 -3px 8px rgba(198,161,91,.10),0 1px 2px rgba(112,79,32,.10),0 12px 26px rgba(112,79,32,.14),0 0 30px rgba(255,225,157,.42);
+--dg-btn-shadow:inset 0 3px 6px rgba(167,123,54,.28),inset 0 -1px 2px rgba(255,255,255,.7),0 6px 12px rgba(112,79,32,.22),0 0 22px rgba(243,223,174,.65);
+--bg:#F8F5ED;--card:#FFFDF8;--ink:#332A20;--mut:#756B5D;--g:#98713B;--w:#98713B;--o:#C6A15B;--line:rgba(198,161,91,.40);--bad:#A8402F}
+/* ivory marble background with recessed-downlight pools (fixed layer = smooth scrolling) */
+:root[data-theme=divine] body{background:#F8F5ED;color:var(--ink);min-height:100vh}
+:root[data-theme=divine] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(26% 12% at 22% 0%,rgba(255,225,157,.65),rgba(255,225,157,0) 100%),radial-gradient(26% 12% at 50% 0%,rgba(255,225,157,.75),rgba(255,225,157,0) 100%),radial-gradient(26% 12% at 78% 0%,rgba(255,225,157,.65),rgba(255,225,157,0) 100%),radial-gradient(55% 30% at 8% 45%,rgba(255,255,255,.75),rgba(255,255,255,0) 100%),radial-gradient(50% 32% at 95% 78%,rgba(243,223,174,.40),rgba(243,223,174,0) 100%),linear-gradient(118deg,transparent 38%,rgba(198,161,91,.07) 38.6%,transparent 40%),linear-gradient(104deg,transparent 66%,rgba(167,123,54,.05) 66.5%,transparent 68%),linear-gradient(180deg,#FFFDF8 0%,#F8F5ED 45%,#F0EBDD 100%)}
+:root[data-theme=divine] header{background:linear-gradient(180deg,#FFFDF8,#FAF6EA);margin:0 -14px 6px;padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.45);box-shadow:0 8px 22px rgba(112,79,32,.10),0 0 26px rgba(255,225,157,.35)}
+/* typography: gold, embossed */
+:root[data-theme=divine] h1,:root[data-theme=divine] h2{font-family:Fraunces,Mukta,serif;font-weight:700;color:#98713B;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(112,79,32,.18),0 3px 8px rgba(243,223,174,.9)}
+:root[data-theme=divine] h2{color:#8A6430;font-size:17px}
+:root[data-theme=divine] h1{font-size:26px}
+:root[data-theme=divine] .brand{font-family:Fraunces,Mukta,serif;color:#98713B;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(112,79,32,.15),0 3px 8px rgba(243,223,174,.9)}
+:root[data-theme=divine] .brand small{color:var(--mut);text-shadow:none}
+:root[data-theme=divine] .mut{color:var(--mut)}
+:root[data-theme=divine] .price{color:#8A6430;text-shadow:0 1px 0 #fff}
+:root[data-theme=divine] a,:root[data-theme=divine] .eye{color:#8A6430}
+:root[data-theme=divine] label,:root[data-theme=divine] th,:root[data-theme=divine] td,:root[data-theme=divine] summary{color:var(--ink)}
+/* ---- buttons: gold bezel ring + cream/champagne face, backlit ---- */
+:root[data-theme=divine] .btn,:root[data-theme=divine] .divine-glow-button{background:var(--dg-btn-fill) padding-box,var(--dg-ring) border-box;border:3px solid transparent;border-radius:999px;color:#332A20;padding:11px 18px;min-height:46px;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.75);box-shadow:var(--dg-btn-shadow);transition:transform .12s,box-shadow .15s}
+:root[data-theme=divine] .btn:active,:root[data-theme=divine] .divine-glow-button:active{transform:translateY(2px);box-shadow:inset 0 5px 10px rgba(167,123,54,.38),0 2px 4px rgba(112,79,32,.20),0 0 10px rgba(243,223,174,.5)}
+:root[data-theme=divine] .btn.sm{padding:5px 12px;min-height:36px;border-width:2px}
+:root[data-theme=divine] .btn.alt{background:var(--dg-pearl-fill) padding-box,var(--dg-ring-soft) border-box;border:2px solid transparent;color:#332A20;box-shadow:inset 0 2px 4px rgba(167,123,54,.14),inset 0 1px 0 #fff,0 5px 10px rgba(112,79,32,.16),0 0 18px rgba(243,223,174,.5)}
+:root[data-theme=divine] .btn:disabled{opacity:.5;filter:grayscale(.55);box-shadow:none}
+/* ---- cards / surfaces: pearl panels, gold hairline, backlit ---- */
+:root[data-theme=divine] .card,:root[data-theme=divine] .tile,:root[data-theme=divine] .divine-glow-card,:root[data-theme=divine] .divine-glow-surface{background:linear-gradient(180deg,#FFFFFF 0%,#FFFDF8 100%);color:var(--ink);border:1px solid rgba(198,161,91,.50);border-radius:22px;box-shadow:var(--dg-card-shadow)}
+:root[data-theme=divine] .tile{font-weight:700}
+:root[data-theme=divine] .tile:active{transform:translateY(1px);box-shadow:inset 0 3px 8px rgba(167,123,54,.18),0 4px 10px rgba(112,79,32,.14),0 0 16px rgba(243,223,174,.5)}
+/* ---- banners: ivory alcove with glowing bezel ---- */
+:root[data-theme=divine] .hero{border-radius:28px;min-height:170px;color:var(--ink);border:1px solid rgba(198,161,91,.65);box-shadow:inset 0 0 0 4px rgba(255,253,248,.75),inset 0 0 0 5px rgba(198,161,91,.40),inset 0 0 46px rgba(243,223,174,.60),0 14px 30px rgba(112,79,32,.20),0 0 40px rgba(255,225,157,.55)}
+:root[data-theme=divine] .hero.w{background:linear-gradient(160deg,#FFFFFF 0%,#FFFDF8 40%,#F3EBD3 100%)}
+:root[data-theme=divine] .hero.o{background:linear-gradient(160deg,#F9EBC2 0%,#EBD28F 55%,#DDB966 100%)}
+:root[data-theme=divine] .hero b{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+:root[data-theme=divine] .hero span{opacity:1;color:#4A3920}
+:root[data-theme=divine] .hero.w span{color:#5C4630}
+/* ---- bottom navigation ---- */
+:root[data-theme=divine] nav div,:root[data-theme=divine] .divine-glow-navigation{background:linear-gradient(180deg,#FFFFFF,#FFFDF8);border:1px solid #E5C98B;border-radius:30px;box-shadow:inset 0 1px 0 #fff,0 14px 28px rgba(112,79,32,.20),0 0 34px rgba(255,225,157,.55)}
+:root[data-theme=divine] nav a{color:#5C4630;border-radius:22px;transition:transform .2s,box-shadow .2s,background .2s}
+:root[data-theme=divine] nav a.on{color:#332A20;font-weight:800;transform:translateY(-4px);background:radial-gradient(ellipse at 50% 28%,rgba(243,223,174,.85),rgba(243,223,174,.20) 80%);box-shadow:inset 0 0 0 1px rgba(198,161,91,.5),0 8px 16px rgba(112,79,32,.20),0 0 24px rgba(255,225,157,.75)}
+/* ---- icons: gold embossed SVG, halo behind, shadow below ---- */
+:root[data-theme=divine] nav a i{position:relative;isolation:isolate;width:28px;height:28px;margin:0 auto 2px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#A77B36;text-shadow:0 1px 0 #fff,0 2px 3px rgba(112,79,32,.35)}
+:root[data-theme=divine] nav a i::after,:root[data-theme=divine] .lang .dgi{}
+:root[data-theme=divine] nav a i::after{content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(255,225,157,.62) 0%,rgba(255,225,157,.22) 45%,rgba(255,225,157,0) 72%)}
+:root[data-theme=divine] nav a.on i::after{inset:-12px;background:radial-gradient(circle,rgba(255,225,157,.95) 0%,rgba(243,223,174,.45) 45%,rgba(243,223,174,0) 72%)}
+:root[data-theme=divine] .dgi,:root[data-theme=divine] .divine-glow-icon{filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 2px 2px rgba(112,79,32,.38));display:block}
+/* ---- chips, lang, inputs ---- */
+:root[data-theme=divine] .chip{background:linear-gradient(180deg,#FFFFFF,#FFFBEF);border:1px solid rgba(198,161,91,.55);border-radius:999px;color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(112,79,32,.12)}
+:root[data-theme=divine] .chip[style*="var(--g)"]{background:var(--dg-btn-fill)!important;color:#332A20!important;border:1px solid #C6A15B;font-weight:800;box-shadow:inset 0 2px 5px rgba(167,123,54,.28),0 0 16px rgba(243,223,174,.9)}
+:root[data-theme=divine] .lang{background:var(--dg-pearl-fill) padding-box,var(--dg-ring) border-box;border:2px solid transparent;color:#6E5226;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 5px 10px rgba(112,79,32,.20),0 0 18px rgba(243,223,174,.7)}
+:root[data-theme=divine] .lang:active{transform:translateY(1px)}
+:root[data-theme=divine] input,:root[data-theme=divine] select,:root[data-theme=divine] textarea{background:linear-gradient(180deg,#F6F1E3,#FFFDF8);border:1px solid rgba(198,161,91,.60);border-radius:16px;color:var(--ink);box-shadow:inset 0 2px 5px rgba(112,79,32,.14),0 1px 0 #fff}
+:root[data-theme=divine] input:focus,:root[data-theme=divine] select:focus,:root[data-theme=divine] textarea:focus{outline:none;border-color:#C6A15B;box-shadow:inset 0 2px 5px rgba(112,79,32,.12),0 0 0 3px rgba(229,201,139,.55),0 0 18px rgba(243,223,174,.85)}
+:root[data-theme=divine] input::placeholder,:root[data-theme=divine] textarea::placeholder{color:#9A8F7E}
+:root[data-theme=divine] .step i{background:#E8DFC6;box-shadow:inset 0 1px 3px rgba(112,79,32,.25)}
+:root[data-theme=divine] .step i.on{background:linear-gradient(180deg,#F3DFAE,#C6A15B);box-shadow:0 0 10px rgba(243,223,174,.9)}
+:root[data-theme=divine] .dots i{background:#E8DFC6}:root[data-theme=divine] .dots i.on{background:#C6A15B;box-shadow:0 0 8px rgba(243,223,174,.9)}
+:root[data-theme=divine] .note{background:linear-gradient(180deg,#F6F1E3,#FBF7EA);color:var(--ink);border:1px solid rgba(198,161,91,.45);border-radius:16px;box-shadow:inset 0 2px 6px rgba(112,79,32,.10)}
+:root[data-theme=divine] .warn{background:#F9E6DF;color:#7A2E1E;border-color:#EBC1B4}
+:root[data-theme=divine] .tag{background:linear-gradient(180deg,#F9EBC2,#EBD28F);color:#332A20;border:1px solid rgba(198,161,91,.6)}
+:root[data-theme=divine] #toast{background:var(--dg-pearl-fill) padding-box,var(--dg-ring) border-box;border:2px solid transparent;color:#332A20;font-weight:700;box-shadow:0 10px 22px rgba(112,79,32,.25),0 0 26px rgba(243,223,174,.8)}
+/* ---- Veda Sahayak + chat ---- */
+:root[data-theme=divine] #shFab,:root[data-theme=divine] #shMic{background:var(--dg-btn-fill) padding-box,var(--dg-ring) border-box;border:3px solid transparent;color:#332A20;font-weight:800;box-shadow:var(--dg-btn-shadow)}
+:root[data-theme=divine] .shm.u,:root[data-theme=divine] .gck:has(input:checked){background:var(--dg-btn-fill);color:#332A20;box-shadow:0 0 14px rgba(243,223,174,.8)}
+:root[data-theme=divine] .shBox,:root[data-theme=divine] .gbox,:root[data-theme=divine] .bcb{background:linear-gradient(180deg,#FFFFFF,#FFFDF8);color:var(--ink);border-color:rgba(198,161,91,.5)}
+@media(prefers-reduced-motion:reduce){:root[data-theme=divine] *{transition:none!important}}`;document.head.appendChild(s)}catch(e){}})();
+(function(){const fix=n=>{try{if(S.theme!='divine')return;n.querySelectorAll('a').forEach(a=>{const c=a.getAttribute('onclick')||'',i=a.querySelector('i');if(!i||i.querySelector('svg'))return;let k=null;if(/signOut/.test(c))k='out';else{const m=c.match(/go\('(\w+)'/);if(m&&['home','dis','shop','cart','acct','admin'].indexOf(m[1])>-1)k=m[1]}if(k&&DGI[k])i.innerHTML=DGI[k]})}catch(e){}};const run=()=>{if(!document.getElementById('dgDefs')){const d=document.createElement('div');d.id='dgDefs';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.innerHTML='<svg width="0" height="0"><defs><linearGradient id="dgG" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#E2C47E"/><stop offset=".45" stop-color="#C09641"/><stop offset="1" stop-color="#946526"/></linearGradient></defs></svg>';document.body.appendChild(d)}const n=document.getElementById('nav');if(n){new MutationObserver(()=>fix(n)).observe(n,{childList:true});fix(n)}};if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 (function(){try{const o=document.getElementById('thx');if(o)o.remove()}catch(x){}})();
 function applyTheme(){if(!THEMES.some(t=>t[0]==S.theme))S.theme='ptows';document.documentElement.setAttribute('data-theme',S.theme)}
 function setTheme(){const o=document.getElementById('thPick');if(o){o.remove();return}const d=document.createElement('div');d.id='thPick';d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';d.onclick=e=>{if(e.target===d)d.remove()};const hi=S.lang=='hi';d.innerHTML='<div style="background:#fff;color:#222;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto"><b style="font-size:17px">🎨 '+(hi?'थीम चुनें':'Choose theme')+'</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'+THEMES.map(t=>{const c=THC[t[0]]||['#eee','#999'];return '<button onclick="pickTheme(\''+t[0]+'\')" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:2px solid '+(t[0]==S.theme?'#222':'#ddd')+';background:#fff;color:#222;font:inherit;font-weight:600;text-align:left"><span style="width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,'+c[0]+' 50%,'+c[1]+' 50%);border:1px solid #0002"></span><span style="font-size:13px">'+(hi?t[2]:t[1])+'</span></button>'}).join('')+'</div></div>';document.body.appendChild(d)}
 function pickTheme(id){S.theme=id;save();draw();const o=document.getElementById('thPick');if(o)o.remove()}
-const head=()=>`<header><div class="brand">Veda Panchtatva<small>Wellness & Organic Solutions</small></div><div class="hdr-r"><button class="lang" aria-label="Theme" title="Theme" onclick="setTheme()">🎨</button><button class="lang" onclick="S.lang=S.lang=='hi'?'en':'hi';save();draw()">${S.lang=='hi'?'EN':'हिं'}</button></div>${offBar()}</header>`;
+const head=()=>`<header><div class="brand">Veda Panchtatva<small>Wellness & Organic Solutions</small></div><div class="hdr-r"><button class="lang" aria-label="Theme" title="Theme" onclick="setTheme()">${S.theme=='divine'?DGI.palette:'🎨'}</button><button class="lang" onclick="S.lang=S.lang=='hi'?'en':'hi';save();draw()">${S.lang=='hi'?'EN':'हिं'}</button></div>${offBar()}</header>`;
