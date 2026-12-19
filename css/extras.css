@@ -14,3 +14,7 @@ header{flex-wrap:wrap}.offs{flex:0 0 100%;order:3;margin-top:6px;max-height:80px
 .gbox{background:var(--card,#fff);color:inherit;max-width:380px;width:100%;border-radius:16px;padding:18px;text-align:center}.gbox h3{margin:0 0 8px}.gbox .btn{margin-top:8px}
 .gst{background:none;border:0;font-size:38px;line-height:1;color:#bbb;cursor:pointer;padding:0 2px}.gst.on{color:#E8B94A}
 .gck{display:inline-flex;align-items:center;gap:6px;margin:3px 4px 3px 0}.gck input{width:auto;margin:0}.gck:has(input:checked){background:var(--g,#1B7F3B);color:#fff}
+
+.ann{flex:0 0 100%;order:2;margin-top:8px;height:26px;line-height:26px;overflow:hidden;box-sizing:border-box;text-align:center;font-size:13px;font-weight:600;background:rgba(201,135,26,.16);border:1px solid var(--edge-soft,rgba(201,135,26,.5));border-radius:10px;padding:0 10px;color:inherit}
+.ann .ai{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:annIn .55s ease}
+@keyframes annIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
