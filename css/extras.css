@@ -18,3 +18,12 @@ header{flex-wrap:wrap}.offs{flex:0 0 100%;order:3;margin-top:6px;max-height:80px
 .ann{flex:0 0 100%;order:2;margin-top:8px;height:26px;line-height:26px;overflow:hidden;box-sizing:border-box;text-align:center;font-size:13px;font-weight:600;background:rgba(201,135,26,.16);border:1px solid var(--edge-soft,rgba(201,135,26,.5));border-radius:10px;padding:0 10px;color:inherit}
 .ann .ai{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:annIn .55s ease}
 @keyframes annIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+
+.fpw{text-align:center;margin:4px 0 16px}
+.fpor{display:flex;align-items:center;gap:10px;margin:2px 0 12px;font-size:13px;opacity:.7}
+.fpor:before,.fpor:after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.fpb{width:80px;height:80px;border-radius:50%;border:2px solid var(--g);background:transparent;color:var(--g);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.65;-webkit-tap-highlight-color:transparent}
+.fpb.on{opacity:1;background:var(--g);color:#fff;animation:fpPulse 2.4s ease-out infinite}
+.fpb:active{transform:scale(.94)}
+.fpl{font-weight:600;margin-top:8px}
+@keyframes fpPulse{0%{box-shadow:0 0 0 0 rgba(201,135,26,.45)}70%{box-shadow:0 0 0 16px rgba(201,135,26,0)}100%{box-shadow:0 0 0 0 rgba(201,135,26,0)}}
