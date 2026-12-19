@@ -1,6 +1,6 @@
 /* PanchTatva service worker — offline app shell. App files: network-first (latest when online, cache when offline).
    Bump VER whenever you change/upload new files so old cache is cleared. */
-const VER='pt-v51',CORE=VER+'-core',RT=VER+'-rt';
+const VER='pt-v52',CORE=VER+'-core',RT=VER+'-rt';
 const CDN=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js','https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js'];
 const LOCAL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','assets/splash.webp','assets/favicon.webp','css/style.css','css/extras.css','css/royal.css',
 'js/01-core.js','js/02-i18n-theme.js','js/03-views.js','js/04-cart-orders.js','js/05-appointments-diet.js','js/06-admin-actions.js','js/07-firebase.js','js/08-analytics.js','js/09-pl-alerts.js','js/10-offline.js','js/11-barcode.js','js/12-i18n-extra.js','js/13-stock.js','js/14-pos.js','js/15-data.js','js/16-pay.js','js/17-rx.js','js/18-branches.js','js/19-obill.js','js/20-sched.js','js/21-sahayak.js','js/22-growth.js','js/23-motion.js','js/99-boot.js'];
