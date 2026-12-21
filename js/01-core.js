@@ -46,6 +46,7 @@ const H=(a,b)=>S.lang=='hi'?a:b,bn=id=>(S.branches.find(b=>b.id==id)||{en:id}).e
 function need(){if(S.user)return 1;S.guest=1;S.ret=[...R];toast(H('पहले लॉगिन करें','Please login first'));go('login','c');return 0}
 function draw(){try{S.staffUser&&opt('obSync')}catch(e){}if(!FB||catReady)S.cart=S.cart.filter(cOk);applyTheme();const A=document.getElementById('app'),N=document.getElementById('nav');A.dataset.v=S.staffUser?'admin':(!S.user&&!S.guest?'login':R[0]);
 if(S.staffUser){A.innerHTML=head()+V.admin(R[0]=='admin'?R[1]:'');N.innerHTML=`<a class="on" onclick="go('admin','od')"><i>▤</i>Panel</a><a onclick="FB&&auth.signOut();S.staffUser=null;S.guest=0;save();go('home')"><i>⎋</i>Logout</a>`;adminHi(A);adminHi(N);return}
+if(!S.user&&!S.guest&&R[0]=='web'){A.innerHTML=head()+V.web();N.innerHTML='';return}
 if(!S.user&&!S.guest){A.innerHTML=head()+V.login(R[0]=='login'?R[1]:'c');N.innerHTML='';return}
 document.getElementById('app').innerHTML=head()+V[R[0]](...R.slice(1));if(R[0]=='prod')pv(0,R[1]);if(R[0]=='book')sl(document.querySelector('#app form'));
 document.getElementById('nav').innerHTML=navH()}
