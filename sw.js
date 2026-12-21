@@ -10,5 +10,5 @@ const OK=u=>u.origin==location.origin||/(^|\.)gstatic\.com$|^cdnjs\.cloudflare\.
 const store=(r,res,name)=>{if(res&&(res.ok||res.type=='opaque')){const cp=res.clone();caches.open(name).then(c=>c.put(r,cp))}return res};
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET')return;const u=new URL(r.url);if(!OK(u)||/firestore\.googleapis|identitytoolkit|securetoken|\/v1_1\//.test(u.href))return;
 if(u.origin==location.origin){/* own files: network first, cache as offline fallback */
-e.respondWith(fetch(r).then(res=>store(r,res,CORE)).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode=='navigate'?caches.match('./').then(x=>x||caches.match('index.html')):Response.error()))));return}
+e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>store(r,res,CORE)).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode=='navigate'?caches.match('./').then(x=>x||caches.match('index.html')):Response.error()))));return}
 e.respondWith(caches.match(r).then(hit=>{const net=fetch(r).then(res=>store(r,res,CDN.includes(r.url)?CORE:RT)).catch(()=>hit);return hit||net}))});
