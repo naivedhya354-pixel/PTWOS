@@ -16,7 +16,7 @@ const up={st:v,hist:firebase.firestore.FieldValue.arrayUnion({st:v,ts:Date.now()
 function dS(i){if(!confirm('Delete login?'))return;if(!FB){S.staff.splice(i,1);save();return draw()}db.collection('staff').doc(S.staff[i].uid).delete().then(()=>toast('Access removed')).catch(e=>toast(e.code))}
 /* catalog is split: config/meta (small settings) + one document per product / kit / disease (collections: products, kits, diseases) */
 const CC=['products','kits','diseases'],LAST={products:{},kits:{},diseases:{},meta:''},RDY={};let LEG=null;
-const metaOf=()=>({cats:S.cats,pcats:S.pcats,branches:S.branches,offers:S.offers,qs:S.qs,baseUrl:S.baseUrl||'',fees:S.fees||{},gstDef:S.gstDef!=null?S.gstDef:5,gstMode:S.gstMode||'incl',invNote:S.invNote||'',rzKey:S.rzKey||'',waNo:S.waNo||'',rvUrl:S.rvUrl||'',ytUrl:S.ytUrl||'',gmUrl:S.gmUrl||'',igUrl:S.igUrl||'',fbUrl:S.fbUrl||'',mapUrl:S.mapUrl||'',callNo:S.callNo||'',upiId:S.upiId||'',annMsgs:S.annMsgs||[],policies:S.policies||{},upiQr:S.upiQr||'',rfv:S.rfv!=null?S.rfv:100});
+const metaOf=()=>({cats:S.cats,pcats:S.pcats,branches:S.branches,offers:S.offers,qs:S.qs,baseUrl:S.baseUrl||'',fees:S.fees||{},gstDef:S.gstDef!=null?S.gstDef:5,gstMode:S.gstMode||'incl',invNote:S.invNote||'',rzKey:S.rzKey||'',waNo:S.waNo||'',rvUrl:S.rvUrl||'',ytUrl:S.ytUrl||'',gmUrl:S.gmUrl||'',igUrl:S.igUrl||'',fbUrl:S.fbUrl||'',mapUrl:S.mapUrl||'',callNo:S.callNo||'',upiId:S.upiId||'',annMsgs:S.annMsgs||[],policies:S.policies||{},upiQr:S.upiQr||'',rfv:S.rfv!=null?S.rfv:100,webs:S.webs||[]});
 function catSave(){if(!catReady||!db)return;const ops=[];
 CC.forEach(c=>{const cur={};S[c].forEach((x,i)=>{if(x.ord==null)x.ord=Date.now()+i;cur[x.id]=JSON.stringify(x);if(LAST[c][x.id]!==cur[x.id])ops.push(b=>b.set(db.collection(c).doc(String(x.id)),clean(x)))});
 Object.keys(LAST[c]).forEach(id=>{if(!(id in cur))ops.push(b=>b.delete(db.collection(c).doc(id)))});LAST[c]=cur});
@@ -27,15 +27,15 @@ function catSnap(c,sn){if(sn.metadata.hasPendingWrites)return;const L=sn.docs.ma
 function lgC(f){return FB?auth.signInWithEmailAndPassword(f.m.value+'@ptwos.app',f.p.value).catch(()=>toast(H('मोबाइल या पासवर्ड गलत है','Wrong mobile or password'))):lgC0(f)}
 function lgS(f){return FB?auth.signInWithEmailAndPassword(f.i.value.trim().toLowerCase()+'@staff.ptwos.app',f.p.value).catch(()=>toast('Wrong ID or password')):lgS0(f)}
 function rgC(f){if(!FB)return rgC0(f);if(f.p.value!=f.p2.value)return toast('Passwords do not match');regBusy=1;
-auth.createUserWithEmailAndPassword(f.m.value+'@ptwos.app',f.p.value).then(async c=>{await db.collection('users').doc(c.user.uid).set(clean({name:f.n.value,mobile:f.m.value,email:f.e.value,city:f.c.value,pin:f.pin.value,dob:f.dob.value}));regBusy=0;onAuth(c.user)}).catch(e=>{regBusy=0;toast(e.code=='auth/email-already-in-use'?H('यह मोबाइल पहले से रजिस्टर है','Mobile already registered'):e.message)})}
+auth.createUserWithEmailAndPassword(f.m.value+'@ptwos.app',f.p.value).then(async c=>{await db.collection('users').doc(c.user.uid).set(clean({name:f.n.value,mobile:f.m.value,email:f.e.value,city:f.c.value,pin:f.pin.value,dob:f.dob.value,ts:Date.now()}));regBusy=0;onAuth(c.user)}).catch(e=>{regBusy=0;toast(e.code=='auth/email-already-in-use'?H('यह मोबाइल पहले से रजिस्टर है','Mobile already registered'):e.message)})}
 function cpw(f){if(!FB)return cpw0(f);const u=auth.currentUser;u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,f.o.value)).then(()=>u.updatePassword(f.n.value)).then(()=>{toast('Password updated ✓');f.reset()}).catch(e=>toast(/password|credential/.test(e.code)?'Current password is wrong':e.message))}
 async function aS(f){if(!FB)return aS0(f);const id=f.i.value.trim().toLowerCase();try{const c=await sec.auth().createUserWithEmailAndPassword(id+'@staff.ptwos.app',f.p.value);await db.collection('staff').doc(c.user.uid).set({id,name:f.n.value,role:'branch',branch:f.b.value,title:f.title?f.title.value:''});await sec.auth().signOut();toast('Login created ✓');f.reset()}catch(e){toast(e.code=='auth/email-already-in-use'?'Login ID already exists':e.message)}}
 function rp(i){if(!FB)return rp0(i);toast('Password reset: Firebase Console > Authentication, or delete and recreate this login')}
 function watch(st){const q=c=>{let r=db.collection(c);r=st?(st.role=='super'?r:r.where('branch','==',st.branch)):r.where('uid','==',auth.currentUser.uid);
 subs.push(r.onSnapshot(sn=>{S[c]=sn.docs.map(x=>({...x.data(),_id:x.id})).sort((a,b)=>(a.ts||0)-(b.ts||0));if(c=='orders')opt('ordWatch');rd()},e=>toast(c+': '+e.code)))};
-['orders','appts','records','diets','rx',...(st&&st.role=='super'?['pl']:[]),...(st?['stocklog','bills']:[])].forEach(q);
+['orders','appts','records','diets','rx',...(st&&st.role=='super'?['pl','webreg','users']:[]),...(st?['stocklog','bills']:[])].forEach(q);
 if(st&&st.role=='super')subs.push(db.collection('staff').onSnapshot(sn=>{S.staff=sn.docs.map(x=>({...x.data(),uid:x.id}));rd()}))}
-async function onAuth(u){if(regBusy)return;subs.forEach(f=>f());subs=[];['orders','appts','records','diets','rx','pl','stocklog','bills'].forEach(c=>S[c]=[]);
+async function onAuth(u){if(regBusy)return;subs.forEach(f=>f());subs=[];['orders','appts','records','diets','rx','pl','stocklog','bills','webreg','users'].forEach(c=>S[c]=[]);
 if(!u){S.user=null;S.staffUser=null;return draw()}
 if(catErr){catErr=0;catWatch()}
 try{const st=await db.collection('staff').doc(u.uid).get();
