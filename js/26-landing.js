@@ -39,16 +39,54 @@ function render(old){
   if(o)pos=spot(o);fly(hero);perch=C.indexOf(hero);
 }
 function move(d){const L=list(),C=slots();if(L.length<2)return;const old=C[perch]&&C[perch].dataset.id;at=(at+d+L.length)%L.length;render(old)}
-function leave(route){
+function leave(route,arg){
   T.forEach(clearInterval);clearInterval(flap);el.remove()
-  if(route){if(!S.user)S.guest=1;go(route)}
+  if(route){if(!S.user)S.guest=1;arg?go(route,arg):go(route)}
 }
 // ungli se left/right swipe
 let sx=null,swiped=0;const stg=$('.lp-stage');
 stg.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=0});
 stg.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){swiped=1;move(e.clientX<sx?1:-1)}sx=null});
 stg.addEventListener('dragstart',e=>e.preventDefault());
+// header ke upar patti, trust strip, doctors, follow us aur poora footer: sab app ke data se
+const ok=u=>/^https:\/\//i.test(u||''),digits=v=>String(v||'').replace(/\D/g,''),intl=v=>{const n=digits(v);return n.length===10?'91'+n:n};
+const link=(u,t,c='')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+const add=(where,pos2,html)=>$(where).insertAdjacentHTML(pos2,html);
+add('header','beforebegin','<div class="lp-top"></div>');
+add('header .lp-open','beforebegin','<div class="lp-ic"><button data-a="shop" aria-label="Search">🔍</button><button data-a="app" aria-label="Account">👤</button><button data-a="cart" aria-label="Cart">🛒</button></div>');
+add('.lp-hero','afterend',`<div class="lp-trust">${['🌿 100% Organic','🛡️ No Chemicals','💚 Better Health','🧪 Pure & Safe','🚚 Fast Delivery'].map(t=>`<span>${t}</span>`).join('')}</div>`);
+add('.lp-well','afterend','<section class="lp-docs"></section><section class="lp-follow"></section>');
+add('footer','afterbegin','<div class="lp-cols"></div>');
+add('footer','afterend','<div class="lp-pol" hidden></div>');
+let infoSig='';
+function info(){
+  const docs=(S.branches||[]).flatMap(b=>brDocs(b).map(d=>({b,d})));
+  const k=JSON.stringify([S.annMsgs,S.callNo,S.waNo,S.ytUrl,S.igUrl,S.fbUrl,S.mapUrl,S.policies,S.branches]);
+  if(k===infoSig)return;infoSig=k;
+  const call=digits(S.callNo),wa=intl(S.waNo),pol=S.policies||{};
+  const msg=String((S.annMsgs||[])[0]||'Delivery within 2-3 days.').split('|').pop();
+  $('.lp-top').innerHTML=`<span>🚚 ${esc(msg)}</span>${call?`<a href="tel:+${intl(call)}">📞 Call Us: ${esc(call)}</a>`:''}`;
+  const social=[[S.ytUrl,'▶ YouTube','yt'],[S.igUrl,'📷 Instagram','ig'],[S.fbUrl,'👍 Facebook','fb'],[wa?'https://wa.me/'+wa:'','💬 WhatsApp','wa']].filter(x=>ok(x[0])).map(x=>link(x[0],x[1],'lp-so '+x[2])).join('');
+  $('.lp-follow').hidden=!social;
+  $('.lp-follow').innerHTML=`<h2>Follow Us</h2><p>Wellness tips aur offers ke liye humse jude rahiye.</p>${social}`;
+  $('.lp-docs').hidden=!docs.length;
+  $('.lp-docs').innerHTML=`<h2>🌿 Our Doctors 🌿</h2><div>${docs.map(({b,d})=>{const pic=d.img||d.photo;return `<article>${pic?`<img src="${esc(pic)}" alt="">`:'<i>👨‍⚕️</i>'}<h3>${esc(d.en)}</h3><p>${esc(d.sub||'')}</p><p>📍 ${esc(b.en)}${+d.fee>0?' · ₹'+ +d.fee:''}</p><button class="lp-btn" data-doc="${esc(b.id+'~'+d.id)}">Book Appointment</button></article>`}).join('')}</div>`;
+  const pols=[['shipping','Shipping Policy'],['refund','Return / Refund Policy'],['privacy','Privacy Policy'],['terms','Terms & Conditions']].filter(x=>String(pol[x[0]]||'').trim());
+  const addr=(S.branches||[]).filter(b=>b.addr).map(b=>`<span>📍 ${esc(b.addr)}</span>`).join('');
+  $('.lp-cols').innerHTML=`<div><h4>Quick Links</h4><button data-a="top">Home</button><button data-a="shop">Shop</button><button data-s=".lp-well">Wellness</button><button data-a="docs">Doctors</button><button data-a="app">Open App</button></div>
+  <div><h4>Customer Care</h4><button data-a="orders">My Orders</button>${pols.map(x=>`<button data-pol="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div><h4>Contact Us</h4>${call?`<a href="tel:+${intl(call)}">📞 ${esc(call)}</a>`:''}${wa?link('https://wa.me/'+wa,'💬 WhatsApp'):''}${addr}${ok(S.mapUrl)?link(S.mapUrl,'🗺️ Map dekhein'):''}</div>
+  ${social?`<div><h4>Follow Us</h4>${social}</div>`:''}`;
+}
+info();T.push(setInterval(info,1500));
 el.addEventListener('click',e=>{
+  const x=e.target.closest('[data-doc],[data-pol],.lp-x');
+  if(x){const box=$('.lp-pol'),d=x.dataset;
+    if(d.doc){if(!S.user)S.guest=1;leave('book',d.doc)}
+    else if(d.pol){box.innerHTML=`<div><button class="lp-x">✕ Close</button><p>${esc((S.policies||{})[d.pol])}</p></div>`;box.hidden=false}
+    else box.hidden=true;
+    return}
+  if(e.target.closest('a'))return;
   if(swiped){swiped=0;return}
   const t=e.target.closest('[data-a],[data-s],[data-m],[data-add],.lp-card');if(!t)return;const d=t.dataset;
   if(d.add){if(!S.user)S.guest=1;addC('p',d.add,0)}
