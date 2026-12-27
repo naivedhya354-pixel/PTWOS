@@ -29,7 +29,7 @@
     const footer=`<footer class="hsc-footer"><b>VEDA PANCHATATVA</b><span>${H('प्रकृति का संतुलन · स्वस्थ जीवन','Nature’s wisdom · Your wellness')}</span><small>© ${new Date().getFullYear()} VEDA PANCHATATVA. ${H('सर्वाधिकार सुरक्षित।','All Rights Reserved.')}</small></footer>`;
     let extra='';try{if(typeof wbCard==='function')extra+=wbCard()}catch(e){}try{if(typeof gHome==='function')extra+=gHome()}catch(e){}
     try{if(typeof gSoc==='function')extra+=gSoc()}catch(e){}
-    return `${hero}<section class="hsc-products-section"><div class="hsc-section-heading"><span></span><div><h2>${H('हमारे प्रोडक्ट्स','Our Products')}</h2><p>${H('प्रीमियम गुणवत्ता　•　प्राकृतिक अच्छाई　•　बेहतर स्वास्थ्य','Premium Quality　•　Natural Goodness　•　Better Health')}</p></div><span></span></div><div id="hsc-carousel-host">${carousel()}</div><div class="hsc-explore"><button onclick="go('shop')">${H('सभी प्रोडक्ट देखें','Explore All Products')}　›</button></div></section>${cats}${consult}${legacyQuick()}${extra}${footer}`;
+    return `${cats}${consult}${legacyQuick()}${extra}${footer}`;
   };
   const _draw=window.draw;
   if(typeof _draw==='function'){
