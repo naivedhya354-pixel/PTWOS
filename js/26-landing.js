@@ -10,7 +10,7 @@ el.innerHTML=`<header><div class="lp-brand"><img src="assets/lp-logo.webp" alt="
 <nav><button data-a="top" class="on">Home</button><button data-a="shop">Shop</button><button data-s=".lp-cats">About</button><button data-s=".lp-well">Wellness</button><button data-s="footer">Contact</button></nav>${btn('app','📞 Open App','lp-open')}</header>
 <section class="lp-hero"><div><h1>Nature’s Wisdom,<br><em>Your Wellness</em></h1><p>प्रकृति के पंचतत्वों से स्वस्थ जीवन की ओर</p>${btn('shop','🍃 Shop Now')}${btn('app','📞 Open Our App','alt')}</div><img src="assets/hero-art.webp" alt="Panchtatva herbs"></section>
 <h2>🌿 Our Products 🌿</h2><p class="lp-c">Premium Quality • Natural Goodness • Better Health</p>
-<div class="lp-car"><button class="lp-arw" data-m="-1">‹</button><div class="lp-stage"><div class="lp-cards"></div><div class="lp-bird"><img src="${B}sit1.webp" alt=""></div></div><button class="lp-arw" data-m="1">›</button></div>
+<div class="lp-car"><div class="lp-stage"><div class="lp-cards"></div><div class="lp-bird"><img src="${B}sit1.webp" alt=""></div></div></div>
 <div class="lp-cats">${[['🍃','Organic Products'],['💚','Herbal Wellness'],['🍏','Health & Nutrition'],['💧','Natural Juices'],['🥜','Seeds & Dry Fruits'],['🌿','Wellness Essentials']].map(c=>`<button data-a="shop"><i>${c[0]}</i>${c[1]}</button>`).join('')}</div>
 <section class="lp-well"><img src="assets/lp-juice.webp" alt=""><div><h2>Wellness & Consultation</h2><p>Get expert advice for a healthier and happier you.</p><small>✅ Doctor Consultation ✅ Diet Guidance ✅ Wellness Programs</small></div>${btn('docs','📅 Book Appointment')}</section>
 <footer><b>VEDA PANCHTATVA</b><p>© 2026 VEDA PANCHTATVA. All Rights Reserved.</p><i>Nature’s Wisdom, Your Wellness 🌿</i></footer>`;
@@ -34,8 +34,8 @@ function render(old){
   if(!L.length){host.innerHTML='<p>Products load ho rahe hain…</p>';bird.hidden=true;return}
   bird.hidden=false;const off=L.length>=5?[-2,-1,0,1,2]:L.map((_,i)=>i-Math.floor(L.length/2));
   host.innerHTML=off.map(o=>{const p=L[((at+o)%L.length+L.length)%L.length],n=esc(nm(p));let pr=p.vars[0].p;try{pr=ep(p,p.vars[0]).price}catch(e){}
-    return `<article class="lp-card ${o?'':'hero'} ${Math.abs(o)>1?'far':''}" data-id="${esc(p.id)}">${p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="${n}">`:`<div class="lp-pack">VEDA PANCHTATVA<b>${n}</b></div>`}<h3>${n}</h3><span>${inr(pr)}</span>${Number(p.stock)>0?`<button class="lp-btn" data-add="${esc(p.id)}">Add to Cart 🛒</button>`:'<small>Out of stock</small>'}</article>`}).join('');
-  const C=slots(),hero=C.find(c=>c.classList.contains('hero')),o=C.find(c=>c.dataset.id===old&&c!==hero);
+    return `<article class="lp-card ${o?'':'lp-main'} ${Math.abs(o)>1?'far':''}" data-id="${esc(p.id)}">${p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="${n}">`:`<div class="lp-pack">VEDA PANCHTATVA<b>${n}</b></div>`}<h3>${n}</h3><span>${inr(pr)}</span>${Number(p.stock)>0?`<button class="lp-btn" data-add="${esc(p.id)}">Add to Cart 🛒</button>`:'<small>Out of stock</small>'}</article>`}).join('');
+  const C=slots(),hero=C.find(c=>c.classList.contains('lp-main')),o=C.find(c=>c.dataset.id===old&&c!==hero);
   if(o)pos=spot(o);fly(hero);perch=C.indexOf(hero);
 }
 function move(d){const L=list(),C=slots();if(L.length<2)return;const old=C[perch]&&C[perch].dataset.id;at=(at+d+L.length)%L.length;render(old)}
@@ -43,7 +43,13 @@ function leave(route){
   T.forEach(clearInterval);clearInterval(flap);el.remove()
   if(route){if(!S.user)S.guest=1;go(route)}
 }
+// ungli se left/right swipe
+let sx=null,swiped=0;const stg=$('.lp-stage');
+stg.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=0});
+stg.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){swiped=1;move(e.clientX<sx?1:-1)}sx=null});
+stg.addEventListener('dragstart',e=>e.preventDefault());
 el.addEventListener('click',e=>{
+  if(swiped){swiped=0;return}
   const t=e.target.closest('[data-a],[data-s],[data-m],[data-add],.lp-card');if(!t)return;const d=t.dataset;
   if(d.add){if(!S.user)S.guest=1;addC('p',d.add,0)}
   else if(d.m)move(+d.m);
