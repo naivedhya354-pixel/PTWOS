@@ -37,3 +37,7 @@
 .lp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:1100px;margin:auto;text-align:left;font:14px system-ui}
 .lp-cols>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.lp-cols h4{margin:0;color:#ffd978;font-size:18px}#lp .lp-cols button{padding:0;font-weight:400}#lp .lp-cols .lp-so{margin:0}
 .lp-pol{position:fixed;inset:0;z-index:9;background:#0008;padding:30px 16px;overflow:auto}.lp-pol>div{max-width:600px;margin:auto;background:#fff8e8;border-radius:18px;padding:18px;text-align:left;font:15px system-ui;white-space:pre-wrap}
+
+#lpHome{position:fixed;left:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:55;padding:10px 16px;border-radius:26px;border:2px solid #f3cd6d;background:linear-gradient(#c98a1c,#7d4a06);color:#fff;font:700 14px system-ui;box-shadow:0 5px 14px #5a310866;cursor:pointer}
+@media print{#lpHome{display:none}}
+#lp::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;background:url(../assets/lp-hills.webp) center top/640px auto repeat}
