@@ -22,3 +22,18 @@
 .lp-well{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:8px;padding:10px}.lp-well>img{width:230px;border-radius:20px}
 #lp footer{background:linear-gradient(#a9640f,#5d3104);color:#fff3d4;padding:20px;border-top:5px solid #f0c75e;border-radius:50% 50% 0 0/22px 22px 0 0}
 @media(max-width:700px){.lp-card.far{display:none}.lp-cats{grid-template-columns:repeat(3,1fr)}.lp-bird{width:110px}#lp nav{order:3;margin:auto}#lp nav button{padding:6px 8px}}
+
+#lp [hidden]{display:none!important}
+.lp-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px 4%;background:#f6dda3;font:600 13px system-ui}
+#lp a{color:inherit;text-decoration:none}
+.lp-ic button{font-size:18px!important;padding:6px}
+.lp-trust,.lp-follow,.lp-docs article{background:#fff5da;border:2px solid #fff;box-shadow:0 5px 16px #a9640f33}
+.lp-trust{display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;max-width:1150px;margin:10px auto;padding:14px;border-radius:30px;font:600 14px system-ui}
+.lp-docs{max-width:1150px;margin:18px auto}.lp-docs>div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.lp-docs article{width:220px;padding:14px;border-radius:20px}.lp-docs i,.lp-docs article img{display:block;width:96px;height:96px;margin:auto;border-radius:50%;object-fit:cover;background:#f6dda3;font:normal 52px/96px system-ui;border:3px solid #c98a1c}.lp-docs p{margin:3px;font:13px system-ui}
+.lp-follow{max-width:1150px;margin:14px auto;padding:12px;border-radius:28px}.lp-follow p{margin:4px;font:14px system-ui}
+#lp .lp-so{display:inline-block;margin:5px;padding:9px 16px;border-radius:24px;color:#fff;font:600 14px system-ui}
+.yt{background:#c4161c}.ig{background:linear-gradient(45deg,#d9731a,#b52a7a)}.fb{background:#1a5fd0}.wa{background:#178a47}
+.lp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:1100px;margin:auto;text-align:left;font:14px system-ui}
+.lp-cols>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.lp-cols h4{margin:0;color:#ffd978;font-size:18px}#lp .lp-cols button{padding:0;font-weight:400}#lp .lp-cols .lp-so{margin:0}
+.lp-pol{position:fixed;inset:0;z-index:9;background:#0008;padding:30px 16px;overflow:auto}.lp-pol>div{max-width:600px;margin:auto;background:#fff8e8;border-radius:18px;padding:18px;text-align:left;font:15px system-ui;white-space:pre-wrap}
