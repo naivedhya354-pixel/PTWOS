@@ -1,8 +1,7 @@
 /* Website front page: sirf browser me, bina login. Installed app / deep link par nahi dikhta. */
 (()=>{
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone||document.referrer.startsWith('android-app://');
-let seen=0;try{seen=sessionStorage.getItem('lpOff')}catch(e){}
-if(app||seen||S.user||S.staffUser||location.hash||location.search)return;
+if(app||location.hash||location.search)return;
 const B='assets/bird/',FLY=['fly1','fly2'],SIT=['sit1','sit2','sit1','sit3','sit1','preen'];
 [...FLY,...SIT].forEach(n=>{new Image().src=B+n+'.webp'});
 const btn=(a,t,c='')=>`<button class="lp-btn ${c}" data-a="${a}">${t} ›</button>`;
@@ -41,22 +40,22 @@ function render(old){
 }
 function move(d){const L=list(),C=slots();if(L.length<2)return;const old=C[perch]&&C[perch].dataset.id;at=(at+d+L.length)%L.length;render(old)}
 function leave(route){
-  T.forEach(clearInterval);clearInterval(flap);el.remove();try{sessionStorage.setItem('lpOff','1')}catch(e){}
-  if(route){S.guest=1;go(route)}
+  T.forEach(clearInterval);clearInterval(flap);el.remove()
+  if(route){if(!S.user)S.guest=1;go(route)}
 }
 el.addEventListener('click',e=>{
   const t=e.target.closest('[data-a],[data-s],[data-m],[data-add],.lp-card');if(!t)return;const d=t.dataset;
-  if(d.add){S.guest=1;addC('p',d.add,0)}
+  if(d.add){if(!S.user)S.guest=1;addC('p',d.add,0)}
   else if(d.m)move(+d.m);
   else if(d.s)$(d.s).scrollIntoView({behavior:'smooth'});
   else if(d.a==='top')el.scrollTo({top:0,behavior:'smooth'});
   else if(d.a)leave(d.a==='app'?'':d.a);
-  else{leave();S.guest=1;go('prod',d.id)}
+  else{leave();if(!S.user)S.guest=1;go('prod',d.id)}
 });
 T.push(setInterval(()=>move(1),8000),
   setInterval(()=>{if(!anim||anim.playState!=='running')img.src=B+SIT[++sitI%SIT.length]+'.webp'},1300),
   setInterval(()=>{const C=slots();if(C.length>1){perch=(perch+1+Math.floor(Math.random()*(C.length-1)))%C.length;fly(C[perch])}},3700),
-  setInterval(()=>{if(S.user||S.staffUser)return leave();const s=list().map(p=>p.id+(p.imgs&&p.imgs[0]||'')+p.stock).join();if(s!==sig){sig=s;render()}},1000));
+  setInterval(()=>{const s=list().map(p=>p.id+(p.imgs&&p.imgs[0]||'')+p.stock).join();if(s!==sig){sig=s;render()}},1000));
 addEventListener('resize',()=>{if(el.isConnected){pos=null;render()}});
 render();
 })();
