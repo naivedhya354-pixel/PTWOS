@@ -1,7 +1,12 @@
 /* Website front page: sirf browser me, bina login. Installed app / deep link par nahi dikhta. */
 (()=>{
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone||document.referrer.startsWith('android-app://');
-if(app||location.hash||location.search)return;
+// app ke har page par "Website" button
+const hb=document.createElement('button');hb.id='lpHome';hb.textContent='🏠 Website';
+hb.onclick=()=>{try{sessionStorage.setItem('lpShow','1')}catch(e){}if(location.hash||location.search)location.replace(location.pathname);else location.reload()};
+document.body.appendChild(hb);
+let force=0;try{force=sessionStorage.getItem('lpShow');sessionStorage.removeItem('lpShow')}catch(e){}
+if(!force&&(app||location.hash||location.search))return;
 const B='assets/bird/',FLY=['fly1','fly2'],SIT=['sit1','sit2','sit1','sit3','sit1','preen'];
 [...FLY,...SIT].forEach(n=>{new Image().src=B+n+'.webp'});
 const btn=(a,t,c='')=>`<button class="lp-btn ${c}" data-a="${a}">${t} ›</button>`;
