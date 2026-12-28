@@ -1,0 +1,6 @@
+/* laptop / desktop: app poori chaudi screen use kare. Phone par koi asar nahi. */
+@media (min-width:900px) and (orientation:landscape) and (pointer:fine){
+#app,#app[data-v=home],#app[data-v=shop]{max-width:min(1280px,96vw);padding:0 32px 32px}
+#app[data-v=cart],#app[data-v=orders],#app[data-v=mine],#app[data-v=diet]{max-width:960px}
+nav div{max-width:820px}
+}
